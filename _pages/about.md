@@ -30,9 +30,11 @@ if you are a californian who wants to bring approval voting to the golden state,
 
 [here are some posts ive written if you want to look at them i guess](./blog)
 
+i also have [a youtube channel](https://www.youtube.com/@eigentaylor). it's mostly me talking about voting math and such. if you're new to approval voting, start with [approval voting in 5 minutes](https://www.youtube.com/watch?v=gSONJAgDyjI). i also have a recording of a talk i gave about [arrow's theorem](https://www.youtube.com/watch?v=-DxBhb8FkJI). as the kids say: like, comment, subscribe, and ring-a-ding-ding that bell for notifications.
+
 feel free to [email me](mailto:tayloreigenfisher@gmail.com) if you want to get in touch.
 
-[subscribe to my newsletter](https://buttondown.com/eigentaylor) to never miss a post.
+[subscribe to my newsletter](https://buttondown.com/eigentaylor) to never miss a post/video.
 
 <!-- insert newsletter signup form here -->
 {% if site.newsletter and site.newsletter.enabled %}

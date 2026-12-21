@@ -1,6 +1,7 @@
 {% comment %}
   Override of al_search_assets include. Identical to gem template except
-  the previews collection is excluded from search results.
+  the previews collection is excluded from search results, and external
+  post titles are quoted with jsonify so apostrophes don't break the script.
 {% endcomment %}
 {% if site.search_enabled %}
   <script type="module" src="{{ site.baseurl }}/assets/al_search/js/search/ninja-keys.min.js"></script>
@@ -65,7 +66,7 @@ ninja.data = [
         {% if post.redirect == blank %}
           title: "{{ title | truncatewords: 13 }}",
         {% elsif post.redirect contains '://' %}
-          title: '{{ title | truncatewords: 13 }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          title: {{ post.title | strip_html | strip | truncatewords: 13 | append: ' <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>' | jsonify }},
         {% else %}
           title: "{{ title | truncatewords: 13 }}",
         {% endif %}

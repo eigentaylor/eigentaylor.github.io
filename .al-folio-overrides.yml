@@ -48,8 +48,8 @@ overrides:
     gem_version: 1.0.9
     upstream_path: _includes/plugins/al_search_assets.liquid
     upstream_sha256: f502a9eefa1bbcff7cea239755b4144004b501cfd6c57a29b1c91866eb7805fe
-    local_sha256: 1b667bc982503e3a2fc00fdb847bda77a410a3ce58a750e1557f3159a71513b6
-    acknowledged_at: "2026-09-07"
+    local_sha256: f53cf873647c364b7d59d26687a5345ca3c03d801771bdf83bed487c3d304ead
+    acknowledged_at: "2026-12-20"
   _includes/related_posts.liquid:
     owner: al_folio_core
     gem_version: 1.0.9
