@@ -34,7 +34,7 @@ return prefersDark ? "dark" : "light";
       var host = document.getElementById("giscus_thread");
       if (host) host.appendChild(giscusScript);
     })();
-  </script> <noscript> Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener noreferrer" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Taylor Eigen Fisher. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener noreferrer">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener noreferrer" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener noreferrer">GitHub Pages</a>. Last updated: December 08, 2026. </div> </footer> <script>
+  </script> <noscript> Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener noreferrer" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Taylor Eigen Fisher. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener noreferrer">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener noreferrer" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener noreferrer">GitHub Pages</a>. Last updated: December 21, 2026. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -73,9 +73,20 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/teaching/";
           },
-        },{id: "post-can-dan-sullivan-spoil-dan-sullivan",
+        },{id: "post-arrow-s-impossibility-theorem-pulling-infinitely-many-voters-out-of-a-hat",
         
-          title: 'Can Dan Sullivan Spoil Dan Sullivan? <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          title: "Arrow’s Impossibility Theorem: Pulling Infinitely Many Voters Out of a Hat \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
+        
+        description: "A talk I gave to the CSUN Math Club on Arrow's Theorem, and how having infinitely many voters gets around it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://www.youtube.com/watch?v=-DxBhb8FkJI", "_blank");
+          
+        },
+      },{id: "post-can-dan-sullivan-spoil-dan-sullivan",
+        
+          title: "Can Dan Sullivan Spoil Dan Sullivan? \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
         
         description: "Two Dan Sullivans, one Alaska Senate race, and the difference between weak and strong spoilers.",
         section: "Posts",
@@ -86,7 +97,7 @@ ninja.data = [{
         },
       },{id: "post-youtube-channel-california-approval-campaign",
         
-          title: 'YouTube Channel + California Approval Campaign <svg width="1.2rem" height="1.2rem" top=".5rem" viewbox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          title: "YouTube Channel + California Approval Campaign \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
         
         description: "A new YouTube channel, and the campaign to bring Approval voting to California's primary.",
         section: "Posts",
@@ -866,6 +877,13 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-youtube',
+        title: 'YouTube',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://youtube.com/@eigentaylor", "_blank");
         },
       },{
       id: 'light-theme',
