@@ -1,2 +1,5 @@
 # Force LF line endings, needed for Docker to work on Windows
 *.sh text eol=lf
+
+# Keep previews as LF so bin/promote.py doesn't mistake a Windows checkout for a hand edit
+_previews/*.md text eol=lf
