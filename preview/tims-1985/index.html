@@ -1,0 +1,928 @@
+<!DOCTYPE html> <html> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="robots" content="noindex, nofollow"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Approval vs Condorcet in the TIMS 1985 Experiment | Taylor Eigen Fisher </title> <meta name="author" content="Taylor Eigen Fisher"> <meta name="description" content="A breakdown of the TIMS 1985 experiment isolating the differences between Approval voting and Condorcet outcomes."> <meta name="keywords" content="math, blog, approval-voting, social-choice, voting, differential-equations, linear-algebra, taylor-eigen-fisher"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>:root{--max-content-width:930px}</style> <link rel="stylesheet" href="/assets/css/tailwind.css"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.20.0/dist/tabler-icons.min.css"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/lambdasigma.png"> <link rel="stylesheet" href="/assets/css/main.css"> <link rel="canonical" href="https://eigentaylor.github.io/preview/tims-1985/"> <script src="/assets/js/theme.js"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.min.css" crossorigin="anonymous"> <script src="/assets/js/distillpub/template.v2.js"></script> <script src="/assets/js/distillpub/transforms.v2.js"></script> </head> <body> <d-front-matter> <script async type="text/json">
+      {
+            "title": "Approval vs Condorcet in the TIMS 1985 Experiment",
+            "description": "A breakdown of the TIMS 1985 experiment isolating the differences between Approval voting and Condorcet outcomes.",
+            "published": "December 23, 2026",
+            "authors": [
+              
+              {
+                "author": "Taylor Eigen Fisher",
+                "authorURL": "",
+                "affiliations": [
+                  {
+                    "name": "Equal Vote Coalition (Volunteer)",
+                    "url": ""
+                  }
+                ]
+              }
+              
+            ],
+            "katex": {
+              "delimiters": [
+                {
+                  "left": "$",
+                  "right": "$",
+                  "display": false
+                },
+                {
+                  "left": "$$",
+                  "right": "$$",
+                  "display": true
+                }
+              ]
+            }
+          }
+    </script> </d-front-matter> <script type="application/json" id="d-glossary-data">
+  [{"key":"alabama_paradox","term":"Alabama Paradox","definition":"A quirk of some apportionment methods (like Vinton's) where increasing the total number of House seats can cause a state to lose a seat.","link":"https://en.wikipedia.org/wiki/Alabama_paradox"},{"key":"agreeable_house_size","term":"Agreeable House Size","definition":"A House size where Webster's and Vinton's apportionment methods agree, and no Alabama Paradox occurs (no state would receive more seats for a smaller house size).","link":"https://www.researchgate.net/publication/353810350_Fairness_in_Apportionment"},{"key":"apportionment","term":"Apportionment","definition":"The process of allocating a fixed number of legislative seats (like the 435 in the U.S. House) among states based on population.","link":"https://en.wikipedia.org/wiki/United_States_congressional_apportionment"},{"key":"divisor_method","term":"Divisor Method","definition":"A family of apportionment methods that divide each state's population by a common divisor, then round the resulting quotients to whole seats using some fixed rounding rule.","link":"https://en.wikipedia.org/wiki/Highest_averages_method"},{"key":"standard_divisor","term":"Standard Divisor","definition":"The nationwide average population per seat: total population divided by the number of seats."},{"key":"quota","term":"Quota","definition":"A state's exact proportional share of seats -- its population divided by the standard divisor -- before rounding to a whole number."},{"key":"websters_method","term":"Webster's Method","definition":"A divisor method that rounds each state's quotient to the nearest whole number. Proven unbiased between large and small states, though it can occasionally violate a state's quota.","link":"https://en.wikipedia.org/wiki/Webster/Sainte-Lagu%C3%AB_method"},{"key":"vintons_method","term":"Vinton's Method","definition":"Also known as Hamilton's method: gives each state its rounded-down quota, then hands out remaining seats one at a time to the states with the largest leftover fractions. Guarantees quota compliance but can produce the Alabama Paradox.","link":"https://en.wikipedia.org/wiki/Largest_remainder_method"},{"key":"jeffersons_method","term":"Jefferson's Method","definition":"A divisor method that always rounds down, systematically favoring larger states. The first method used for U.S. House apportionment, also known internationally as the D'Hondt method.","link":"https://en.wikipedia.org/wiki/D%27Hondt_method"},{"key":"adams_method","term":"Adams's Method","definition":"A divisor method that always rounds up -- the mirror image of Jefferson's method, systematically favoring smaller states."},{"key":"huntington_hill_method","term":"Huntington-Hill Method","definition":"The divisor method currently used to apportion the U.S. House, rounding based on the geometric mean of the two nearest whole numbers. Despite claims of being bias-free, it's slightly biased toward smaller states.","link":"https://en.wikipedia.org/wiki/Huntington%E2%80%93Hill_method"},{"key":"deans_method","term":"Dean's Method","definition":"A divisor method that rounds based on the harmonic mean of the two nearest whole numbers -- similar in spirit to Huntington-Hill but more strongly biased toward smaller states."},{"key":"approval_voting","term":"Approval Voting","definition":"A voting method where each voter can approve of (vote for) as many candidates as they like, and the candidate approved by the most voters wins. Often paired with a delayed runoff in multi-stage elections (sometimes called Approval Top-2 when two candidates advance to the runoff).","link":"https://en.wikipedia.org/wiki/Approval_voting"},{"key":"proportional_approval_voting","term":"Proportional Approval Voting (PAV)","definition":"A multi-winner version of Approval voting that picks the group of winners with the highest total score. Each voter adds 1 point for the first winner they approved, 1/2 for the second, 1/3 for the third, and so on, so helping voters who have fewer winners counts for more. Other weights are possible, such as 1, 1/3, 1/5 (Sainte-Laguë).","link":"https://en.wikipedia.org/wiki/Proportional_approval_voting"},{"key":"sequential_proportional_approval_voting","term":"Sequential Proportional Approval Voting (SPAV)","definition":"A simpler version of Proportional Approval Voting (PAV) that fills one seat at a time. The candidate with the most approvals wins the first seat, then each ballot counts for less the more winners it has approved: 1/2 after one winner, 1/3 after two, and so on.","link":"https://en.wikipedia.org/wiki/Sequential_proportional_approval_voting"},{"key":"sainte_lague_method","term":"Sainte-Laguë Method","definition":"A way to hand out seats proportionally, usually to parties, by dividing each party's votes by 1, 3, 5, and so on as it wins more seats. It's mathematically equivalent to Webster's method for apportioning seats to states. In proportional versions of Approval voting, it means a ballot counts for 1, then 1/3, then 1/5 as more of the candidates it approved win.","link":"https://en.wikipedia.org/wiki/Sainte-Lagu%C3%AB_method"},{"key":"condorcet_winner","term":"Condorcet Winner","definition":"A candidate who would defeat every other candidate in a head-to-head matchup, based on how voters rank them."},{"key":"condorcet_criterion","term":"Condorcet Criterion","definition":"The requirement that a voting system elect the Condorcet winner whenever one exists. A system that satisfies this criterion is said to be Condorcet-consistent."},{"key":"condorcet_method","term":"Condorcet Method","definition":"Any voting method that tries to satisfy the Condorcet criterion by inducing a societal ranking from head-to-head comparisons between candidates (Minimax, Ranked Pairs, and Schulze are common examples).","link":"https://en.wikipedia.org/wiki/Condorcet_method"},{"key":"condorcet_efficiency","term":"Condorcet Efficiency","definition":"How often a voting method elects the Condorcet winner, out of the elections that have one. It's usually estimated from simulated elections, so it depends on the assumptions behind them.","link":"https://en.wikipedia.org/wiki/Condorcet_efficiency"},{"key":"borda_count","term":"Borda Count","definition":"A ranked voting method that gives candidates points for their position on each ballot. With three candidates, a first choice is worth 2 points, a second choice 1, and a third choice 0. The candidate with the most points wins.","link":"https://en.wikipedia.org/wiki/Borda_count"},{"key":"copeland_score","term":"Copeland Score","definition":"The number of other candidates someone beats head-to-head, with a tie usually counting as half a win. Copeland's method is the Condorcet method that elects the candidate with the highest score.","link":"https://en.wikipedia.org/wiki/Copeland%27s_method"},{"key":"rcv_irv","term":"Ranked-Choice Voting (RCV)","definition":"A ranked voting method that repeatedly eliminates the last-place candidate and transfers their votes until someone has a majority. \"Instant-runoff voting\" was the original, older name for this method; \"ranked-choice voting\" is a newer rebrand of the exact same method, now more common in U.S. reform circles.","link":"https://en.wikipedia.org/wiki/Instant-runoff_voting"},{"key":"star_voting","term":"STAR Voting","definition":"\"Score Then Automatic Runoff\": voters score every candidate 0-5, then the two highest-scoring candidates face a final head-to-head runoff decided by those same scores.","link":"https://en.wikipedia.org/wiki/STAR_voting"},{"key":"iia","term":"Independence of Irrelevant Alternatives (IIA)","definition":"The property that a voting system's relative ranking of two candidates shouldn't change just because other, unrelated candidates enter or leave the race.","link":"https://en.wikipedia.org/wiki/Independence_of_irrelevant_alternatives"},{"key":"vse","term":"Voter Satisfaction Efficiency (VSE)","definition":"Jameson Quinn's simulation-based measure of a voting method's accuracy: across thousands of simulated elections with known voter utilities, how much average voter satisfaction the method's winners deliver. 0% is the same as picking a winner at random and 100% is always electing the highest-utility candidate. It is not a probability of electing the highest-utility candidate, but a linear scale between random choice and perfect accuracy.","link":"https://electionscience.github.io/vse-sim/VSEbasic"},{"key":"leader_rule","term":"The Leader Rule","definition":"Jean-Francois Laslier's Approval voting strategy: identify the top two frontrunners (the \"leader\" and the \"challenger\"), approve everyone you prefer to the leader, and approve the leader only if you prefer them to the challenger."},{"key":"electoral_college","term":"Electoral College","definition":"The U.S. system that elects the president indirectly: each state's voters choose electors, who then cast the votes that actually decide the winner, rather than a direct nationwide popular vote.","link":"https://en.wikipedia.org/wiki/United_States_Electoral_College"},{"key":"jungle_primary","term":"Jungle Primary","definition":"A primary system (formally a \"nonpartisan blanket primary\") where every candidate from every party appears on one ballot, and the top vote-getters advance to a final runoff, regardless of party.","link":"https://en.wikipedia.org/wiki/Nonpartisan_blanket_primary"},{"key":"sincerity","term":"Sincerity (Sincere Voting)","definition":"In Approval voting, a ballot is sincere if it has no \"gaps\": once a voter approves a candidate, they also approve every candidate they prefer even more."},{"key":"strategyproofness","term":"Strategyproofness","definition":"A voting system is strategyproof if voting honestly is always at least as good a strategy as voting dishonestly, for every voter in every scenario.","link":"https://en.wikipedia.org/wiki/Strategyproofness"},{"key":"precinct_summability","term":"Precinct Summability","definition":"A counting method is precinct summable if each precinct can count and report its own totals independently, with the final winner determined by simple summation -- no central re-tabulation needed."},{"key":"condorcet_cycle","term":"Condorcet Cycle","definition":"A rock-paper-scissors-style situation where A beats B, B beats C, and C beats A head-to-head, so no Condorcet winner exists.","link":"https://en.wikipedia.org/wiki/Condorcet_paradox"},{"key":"spoiler_effect","term":"Spoiler Effect","definition":"When a candidate with little chance of winning still changes who wins by splitting votes away from a similar, more viable candidate.","link":"https://en.wikipedia.org/wiki/Spoiler_effect"},{"key":"center_squeeze","term":"Center Squeeze","definition":"A pathology (mainly in RCV/IRV) where a broadly-acceptable moderate candidate is eliminated early for lacking enough first-choice votes, even though they'd beat either finalist head-to-head."},{"key":"gibbard_satterthwaite","term":"Gibbard-Satterthwaite Theorem","definition":"The result that no reasonable ranked voting system can be fully strategyproof for three or more candidates: there is always some situation where a voter benefits from voting dishonestly.","link":"https://en.wikipedia.org/wiki/Gibbard%E2%80%93Satterthwaite_theorem"},{"key":"smith_set","term":"Smith Set","definition":"The smallest group of candidates who all beat every candidate outside the group head-to-head -- a generalization of the Condorcet winner for elections with a Condorcet cycle.","link":"https://en.wikipedia.org/wiki/Smith_set"},{"key":"pareto_efficiency","term":"Pareto Efficiency (voting)","definition":"A voting system is Pareto efficient if, whenever every voter ranks candidate A above candidate B, B never wins.","link":"https://en.wikipedia.org/wiki/Pareto_efficiency"},{"key":"dichotomous_preferences","term":"Dichotomous Preferences","definition":"A simplified model where each voter splits candidates into just two tiers, acceptable or unacceptable, rather than a full ranking -- the natural assumption for analyzing Approval voting."}]
+</script> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> Taylor Eigen Fisher </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item"> <a class="nav-link nav-link-subscribe" href="https://buttondown.com/eigentaylor" target="_blank" rel="noopener"> subscribe </a> </li> <li class="nav-item"> <button id="search-toggle" title="Search" onclick="openSearchModal()"> <span class="nav-link">ctrl k <i class="ti ti-search"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" title="Change theme"> <i class="ti ti-sun-moon" id="light-toggle-system"></i> <i class="ti ti-moon-filled" id="light-toggle-dark"></i> <i class="ti ti-sun-filled" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="post distill"> <div class="draft-preview-banner" style="background: #141001; border: 1px solid #fbff07; border-radius: 8px; padding: 12px 20px; margin-bottom: 20px; text-align: center; font-size: 0.95rem; color: #f6bf19;"> 📝 <strong style="color: inherit;">Draft Preview</strong> — This post is not yet published. Please don't share this link widely. </div> <style>#live-update-banner{display:none;position:fixed;z-index:20;top:64px;right:12px;max-width:200px;padding:8px 12px;border:1px solid var(--global-theme-color);border-radius:10px;background:color-mix(in srgb,var(--global-bg-color) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--global-text-color);font-size:.85rem;text-align:center;opacity:.6;transition:opacity .2s ease}#live-update-banner:hover,#live-update-banner:focus-within{opacity:1}#live-update-refresh-btn{display:inline-block;margin-top:6px;padding:4px 12px;border:1px solid var(--global-theme-color);border-radius:6px;background:var(--global-theme-color);color:var(--global-bg-color);cursor:pointer;font-size:.85rem}@media(min-width:1024px){#live-update-banner{top:50%;right:16px;transform:translateY(-50%);max-width:180px;padding:14px 16px;font-size:.9rem}}</style> <div id="live-update-banner"> 🔄 <strong style="color: inherit;">This page has been updated.</strong><br> <button type="button" id="live-update-refresh-btn">Refresh</button> </div> <d-title> <h1>Approval vs Condorcet in the TIMS 1985 Experiment</h1> <p>A breakdown of the TIMS 1985 experiment isolating the differences between Approval voting and Condorcet outcomes.</p> </d-title> <d-byline data-read-time="35 min read"></d-byline> <d-article> <d-contents> <nav class="l-text figcaption"> <h3>Contents</h3> <div> <a href="#the-experiment">The Experiment</a> </div> <div> <a href="#at-a-glance">At a Glance</a> </div> <div> <a href="#method">Method</a> </div> <div> <a href="#e1-one-seat-three-candidates">E1: One Seat, Three Candidates</a> </div> <ul> <li> <a href="#e1-head-to-heads">E1 Head-to-Heads</a> </li> <li> <a href="#e1-approvals">E1 Approvals</a> </li> <li> <a href="#e1-rankings">E1 Rankings</a> </li> <li> <a href="#e1-second-choice-weight">E1 Second-Choice Weight</a> </li> <li> <a href="#e1-all-voters">E1 All Voters</a> </li> <li> <a href="#e1-possible-range">E1 Possible Range</a> </li> </ul> <div> <a href="#e2-one-seat-three-candidates">E2: One Seat, Three Candidates</a> </div> <ul> <li> <a href="#e2-head-to-heads">E2 Head-to-Heads</a> </li> <li> <a href="#e2-approvals">E2 Approvals</a> </li> <li> <a href="#e2-rankings">E2 Rankings</a> </li> <li> <a href="#e2-second-choice-weight">E2 Second-Choice Weight</a> </li> <li> <a href="#e2-all-voters">E2 All Voters</a> </li> <li> <a href="#e2-possible-range">E2 Possible Range</a> </li> </ul> <div> <a href="#discussion">Discussion</a> </div> <ul> <li> <a href="#who-could-have-won">Who Could Have Won?</a> </li> <li> <a href="#if-the-approvals-had-counted">If the Approvals Had Counted</a> </li> <li> <a href="#did-approval-pick-a-better-winner">Did Approval Pick a Better Winner?</a> </li> <li> <a href="#final-thoughts">Final Thoughts</a> </li> </ul> <div> <a href="#appendix">Appendix</a> </div> <ul> <li> <a href="#e3-two-seats-five-candidates">E3: Two Seats, Five Candidates</a> </li> </ul> </nav> </d-contents> <h2 id="the-experiment">The Experiment</h2> <p>In 1985, researchers Fishburn and Little<d-cite key="fishburnLittle1988approvalExperiment"></d-cite> ran an experiment with The Institute of Management Sciences (TIMS). For their 1985 elections, the members were given an official binding plurality (Choose-One) ballot, as well as a non-binding experimental ballot that allowed them to both approve of and rank the candidates. That makes it possible to compare <d-glossary key="approval_voting">Approval voting</d-glossary> with a <d-glossary key="condorcet_method">Condorcet method</d-glossary> on the same voters.</p> <p>Condorcet methods use rankings to simulate head-to-head matchups between every pair of candidates. If one candidate defeats all others, they are called the Condorcet winner and will be chosen by the method. Being a Condorcet winner is often considered the benchmark for a broadly acceptable or “best” candidate in an election, although <a href="../why-condorcet">others (like myself) disagree</a>. Some worry that a polarizing Condorcet candidate could result in “majority tyranny”, since a head-to-head matchup only asks who a voter <em>prefers</em>, and not who they <em>accept</em>.</p> <p>In contrast, Approval voting simply allows voters to “approve of” as many candidates as they like without ranking them, and the candidate with the most approvals wins. This in theory would tend to promote more broadly acceptable candidates, though there is often a worry that it could favor bland fence-sitters over potentially stronger but more polarizing firebrands. It is perhaps surprising, then, how effective Approval can be at electing Condorcet winners, despite its remarkable simplicity, especially when voters are strategic<d-cite key="merrill1988strategicVoting"></d-cite>.</p> <p>These TIMS elections are a great case study because there is at least one confirmed divergence in the methods, and one likely agreement. I believe the divergence to be particularly instructive, as I think Approval picked a better winner than a Condorcet method would have.</p> <p>The paper covers three elections. The first two (E1 and E2) each had three candidates for one office, and the third (E3) had five candidates for two offices. The paper labels the candidates with letters. To keep the elections apart, I’ll call E1’s candidates Alice (A), Bob (B) and Clark (C), and E2’s Andy (A), Bianca (B) and Charlie (C). The tables keep the letters, and E3’s five candidates stay A to E.</p> <p>The original paper by Fishburn and Little does not distinguish or analyze the results restricted to just those voters who returned the experimental ballot, which I think obscured some of the most fascinating insights about how Approval voting compared to ranked methods in practice. Rather, the authors attempt to extrapolate from the experimental ballots to the full electorate based on the official votes, with an assumption that there is no bias in the preferences of those who returned the experimental ballot versus those who did not.</p> <p>However, I would like to reconstruct from the paper’s tables what the results would have been if we only considered the voters who returned the experimental ballot. This allows us to analyze who the Condorcet and Approval winners would have been based on the ballots cast by the exact same group of voters on the same groups of candidates, with no need to make assumptions about the broader electorate. This, with the relatively large size of the experimental sample, gives us an extremely rare insight into how Approval might differ from ranked methods in practice.</p> <p>About 85% of voters returned their experimental ballot: 1,567 of them in E1. This gives us a substantial sample size that allows for a meaningful comparison between Approval and Condorcet outcomes among the same group of voters.</p> <h2 id="at-a-glance">At a Glance</h2> <p>On the experimental ballots, where B+130 means B finished 130 votes ahead of the runner-up:<d-footnote>For the head-to-heads, this is the winner's closest matchup, which is against Bob in E1. E3 elects two candidates, so it just lists the winners. Borda's margin is the winner's lead in points (2 for a first choice and 1 for a second, with no second-choice points from voters who didn't give one), as a share of the largest possible lead: 2 points per voter, if every voter ranked the winner first and the runner-up last. That's 98 points in E1 and 12 in E2. Borda is left out for E3, because only 975 of the 1,420 voters ranked all five candidates.</d-footnote></p> <table> <thead> <tr> <th>Election</th> <th>Official vote</th> <th>Head-to-heads</th> <th>Borda</th> <th>Approval</th> </tr> </thead> <tbody> <tr> <td><a href="#e1-one-seat-three-candidates">E1</a></td> <td>C+32 (2.0%)</td> <td>C+26 (1.7%)</td> <td><strong>B+3.1%</strong></td> <td><strong>B+130 (8.3%)</strong></td> </tr> <tr> <td><a href="#e2-one-seat-three-candidates">E2</a></td> <td>C+32 (2.3%)</td> <td>Tie<d-footnote>C leads B 660 to 659, but 58 voters showed no preference between them, so neither has over half. It also depends on how you count the voters who left the race blank on the official ballot. Going by their approvals, 6 of them preferred C to B and 4 preferred B to C, which makes it 660 to 659 for C. Leave them out, and it's 655 to 654 for B.</d-footnote> </td> <td>B+0.4%</td> <td>C+55 (4.0%)</td> </tr> <tr> <td><a href="#e3-two-seats-five-candidates">E3</a></td> <td> <strong>B and A</strong><d-footnote>B and A won the actual election, but A's seat isn't certain on the experimental ballots alone. The paper only breaks those down for the 1,296 voters who picked exactly two candidates, and A beats C by just 12 votes there (533 to 521). It counts approvals from 1,380 voters, so as many as 84 others could be missing, which is enough to change who came second.</d-footnote> </td> <td>B and C</td> <td>N/A</td> <td>B and C</td> </tr> </tbody> </table> <p>So of the three elections, E1 is the only one where Approval and the head-to-heads clearly disagree. This one deserves the greatest attention, as I would argue that the Approval winner (Bob) was a better choice, all things considered.</p> <p>In E2, Approval agreed with the official plurality vote but <em>not</em> the <d-glossary key="borda_count">Borda</d-glossary> count, while the head-to-heads resulted in an ambiguous tie. I believe Approval broke the tie for the better candidate here. In E3, bloc-Approval picked more majoritarian winners than the bloc-plurality vote.</p> <h2 id="method">Method</h2> <p>The paper reports its head-to-heads over everyone who cast an official ballot, but its approvals only cover those who returned the experimental ballot. To compare the two on the same voters, I rebuilt the head-to-heads for just the experimental ballots from the paper’s tables:</p> <ul> <li>Each voter’s official vote counts as their first choice.</li> <li>Their second choice comes from their ranking or, for the few who didn’t rank, from approving one of the other two candidates but not the other.</li> <li>In E1, 5 voters left this race blank on the official ballot, so I count them by their approvals: 2 approved Bob but not Clark, and 3 approved Clark but not Bob.</li> </ul> <p>Percentages are out of every voter a count covers, including those who showed no preference.<d-footnote>The paper sometimes divides by something else. For example, it gives Bob's 130-vote lead in E1 as 5.5%, because it divides by the 2,363 approvals cast instead of the 1,567 voters. That comes out to 8.3% here.</d-footnote> The tables below come straight from <a href="https://github.com/eigentaylor/eigentaylor.github.io/blob/main/assets/jupyter/tims_1985.ipynb" rel="external nofollow noopener noreferrer" target="_blank">this short notebook</a>, which has the data and the code behind them. It also has the finer details, like exactly how each count was made and where my numbers differ from the paper’s.</p> <h2 id="e1-one-seat-three-candidates">E1: One Seat, Three Candidates</h2> <p>In E1, candidate Clark is the plurality and Condorcet winner, while candidate Bob is the Approval winner. The pairwise and plurality margins were narrow, but the approvals were considerably more decisive. I find this election exceptionally fascinating.</p> <h3 id="e1-head-to-heads">E1 Head-to-Heads</h3> <p>In the official plurality tally, Clark wins narrowly among these voters by 32 votes, about 2%, while Alice comes dead last.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Official votes</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>146 (9.3%)</td> </tr> <tr> <td>B</td> <td>692 (44.2%)</td> </tr> <tr> <td><strong>C</strong></td> <td><strong>724 (46.2%)</strong></td> </tr> <tr> <td>Margin</td> <td>C+32 (2.0%)</td> </tr> </tbody> </table> </div> <p>If we look at the second choices of Alice’s voters, Clark beats Bob head-to-head by 26 votes, or about 1.7%, with 7 voters giving no information.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Matchup</th> <th>Winner</th> <th>Loser</th> <th>Margin</th> <th>No preference shown</th> </tr> </thead> <tbody> <tr> <td>C vs B</td> <td><strong>C: 793 (50.6%)</strong></td> <td>B: 767 (48.9%)</td> <td>C+26 (1.7%)</td> <td>7 (0.4%)</td> </tr> <tr> <td>C vs A</td> <td><strong>C: 1,065 (68.0%)</strong></td> <td>A: 440 (28.1%)</td> <td>C+625 (39.9%)</td> <td>62 (4.0%)</td> </tr> <tr> <td>B vs A</td> <td><strong>B: 1,189 (75.9%)</strong></td> <td>A: 316 (20.2%)</td> <td>B+873 (55.7%)</td> <td>62 (4.0%)</td> </tr> </tbody> </table> </div> <p>The second choices of Bob’s voters also give Clark a commanding win over Alice, making Clark the unambiguous <d-glossary key="condorcet_winner">Condorcet winner</d-glossary> on these ballots. Even if all 7 of the remaining voters had preferred Bob, Clark would still have won, since a strict majority of voters preferred Clark over both of the other candidates.</p> <h3 id="e1-approvals">E1 Approvals</h3> <p>But the approvals actually told a different story.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Approvals</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>417 (26.6%)</td> </tr> <tr> <td><strong>B</strong></td> <td><strong>1,038 (66.2%)</strong></td> </tr> <tr> <td>C</td> <td>908 (57.9%)</td> </tr> <tr> <td>Margin</td> <td>B+130 (8.3%)</td> </tr> </tbody> </table> </div> <p>When voters were simply asked which candidates they approve of, Bob got 130 more approvals than Clark, netting 66% approval from everyone who returned the experimental ballot. Clark got a formidable 58% approval, but Bob still beat Clark by over 8 percentage points.</p> <p>So Clark wins head-to-head by 26 votes, but loses on approval by 130. How is that possible?</p> <p>It comes down to who was willing to compromise. About 43% of Clark’s voters also approved of Bob, but only about 28% of Bob’s voters approved of Clark.<d-footnote>These come from the second table below. Its diagonal looks odd: only 93% of Clark's voters approved Clark, and 97% of Bob's voters approved Bob. That isn't voters turning on their own candidate. Almost all of them (46 of Clark's voters and all 18 of Bob's) approved nobody in this race on the experimental ballot. If they had all approved their own candidate, Bob would still win Approval by 102 instead of 130. In E2, it would grow Charlie's lead from 55 to 62.</d-footnote></p> <p>Here’s the neat part. Anyone who approved both Bob and Clark, or neither, cancels out. So Bob’s entire 130-vote lead comes from voters who approved one but not the other.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Voters</th> <th>B, not C</th> <th>C, not B</th> <th>Both</th> <th>Neither</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>146</td> <td>43 (29.5%)</td> <td>24 (16.4%)</td> <td>9 (6.2%)</td> <td>70 (47.9%)</td> </tr> <tr> <td>B</td> <td>692</td> <td>478 (69.1%)</td> <td>0 (0.0%)</td> <td>196 (28.3%)</td> <td>18 (2.6%)</td> </tr> <tr> <td>C</td> <td>724</td> <td>2 (0.3%)</td> <td>368 (50.8%)</td> <td>308 (42.5%)</td> <td>46 (6.4%)</td> </tr> <tr> <td>None</td> <td>5</td> <td>2 (40.0%)</td> <td>3 (60.0%)</td> <td>0 (0.0%)</td> <td>0 (0.0%)</td> </tr> <tr> <td><strong>Total</strong></td> <td><strong>1,567</strong></td> <td><strong>525 (33.5%)</strong></td> <td><strong>395 (25.2%)</strong></td> <td><strong>513 (32.7%)</strong></td> <td><strong>134 (8.6%)</strong></td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Voters</th> <th>Approved A</th> <th>Approved B</th> <th>Approved C</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>146</td> <td>140 (95.9%)</td> <td>52 (35.6%)</td> <td>33 (22.6%)</td> </tr> <tr> <td>B</td> <td>692</td> <td>155 (22.4%)</td> <td>674 (97.4%)</td> <td>196 (28.3%)</td> </tr> <tr> <td>C</td> <td>724</td> <td>120 (16.6%)</td> <td>310 (42.8%)</td> <td>676 (93.4%)</td> </tr> </tbody> </table> </div> <p>This means that 26 more voters said “I prefer Clark to Bob” than the reverse. But 130 more voters said “I approve of Bob, but <em>not</em> Clark” than the reverse. In fact, one third of voters approved of Bob but not Clark, while only one quarter approved of Clark but not Bob.</p> <h3 id="e1-rankings">E1 Rankings</h3> <p>We can also reconstruct the rankings. These come from Tables 2 and 7 of Fishburn and Little, for the 1,562 voters who returned both ballots and cast an official vote in this race. A single letter means no second choice was given.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Ranking</th> <th>Voters</th> <th>Of their first choice’s voters</th> </tr> </thead> <tbody> <tr> <td>$C &gt; B &gt; A$</td> <td>495 (31.7%)</td> <td>68.4% of C</td> </tr> <tr> <td>$B &gt; C &gt; A$</td> <td>340 (21.8%)</td> <td>49.1% of B</td> </tr> <tr> <td>$B &gt; A &gt; C$</td> <td>294 (18.8%)</td> <td>42.5% of B</td> </tr> <tr> <td>$C &gt; A &gt; B$</td> <td>168 (10.8%)</td> <td>23.2% of C</td> </tr> <tr> <td>$A &gt; B &gt; C$</td> <td>73 (4.7%)</td> <td>50.0% of A</td> </tr> <tr> <td>$A &gt; C &gt; B$</td> <td>66 (4.2%)</td> <td>45.2% of A</td> </tr> <tr> <td>$C$</td> <td>61 (3.9%)</td> <td>8.4% of C</td> </tr> <tr> <td>$B$</td> <td>58 (3.7%)</td> <td>8.4% of B</td> </tr> <tr> <td>$A$</td> <td>7 (0.4%)</td> <td>4.8% of A</td> </tr> </tbody> </table> </div> <p>This makes it clear why so few Bob voters also approved of Clark. Looking at the last column, 42% of Bob voters had Clark dead last, while only 23% of Clark voters had Bob as their last choice. We can also see that Alice voters were split almost evenly between Bob and Clark as their second choice, although slightly favoring Bob.</p> <h3 id="e1-second-choice-weight">E1 Second-Choice Weight</h3> <p>Even though Clark won out in first-choice votes by 32, Bob had 162 more second-choice votes than Clark. We can ask how much a second choice needs to count for Bob to overtake Clark.</p> <div class="pswp-gallery mt-3" id="nb-cell-e1-sweep-1"> <a href="/assets/img/notebook-cells/tims_1985/e1-sweep-1-1-9c7182404e.png" data-pswp-width="1185" data-pswp-height="675" target="_blank"> <img src="/assets/img/notebook-cells/tims_1985/e1-sweep-1-1-9c7182404e.png" class="img-fluid rounded z-depth-1" alt="Chart generated from notebook cell tagged 'e1-sweep'"> </a> </div> <p><br></p> <p>At zero weight, it’s just plurality voting, and at half weight, it picks the candidate with the best average ranking, also known as the <d-glossary key="borda_count">Borda count</d-glossary>.<d-footnote>Borda is often written as 2 points for a first choice and 1 for a second, which is the same thing. Voters who gave no second choice give no second-choice points here. Another convention splits those points evenly between the two candidates they didn't rank, but on the experimental ballots, the Borda winner is the same either way in both E1 and E2.</d-footnote> At just a fifth the weight of a first-choice vote, Bob actually pulls ahead of Clark, and keeps the lead as the weight increases.<d-footnote>126 voters gave no second choice, so they add no second-choice points here. Even if all of them are filled in the way that hurts Bob the most, Bob pulls ahead at about a third.</d-footnote></p> <p>This reflects that Bob was a broadly acceptable first or second choice to many voters, while Clark was slightly more polarizing. In fact, Bob was the first or second choice of 81% of voters, compared to 72% for Clark. Alice also only got a pitiful 39% of voters ranking them first or second.</p> <div class="pswp-gallery mt-3" id="nb-cell-e1-second-vs-approved-1"> <a href="/assets/img/notebook-cells/tims_1985/e1-second-vs-approved-1-1-564c98c50b.png" data-pswp-width="1195" data-pswp-height="695" target="_blank"> <img src="/assets/img/notebook-cells/tims_1985/e1-second-vs-approved-1-1-564c98c50b.png" class="img-fluid rounded z-depth-1" alt="Chart generated from notebook cell tagged 'e1-second-vs-approved'"> </a> </div> <h3 id="e1-all-voters">E1 All Voters</h3> <p>So far, every number has come from the same 1,567 voters. But another 266 voters in this race only returned the official ballot, so we know who they voted for, but not their second choices or their approvals. They skewed more for Bob than Clark, 134 to 111.<d-footnote>The paper's official totals imply 135 for Bob instead of 134, which is why Clark's lead drops by 24 below rather than 23. The authors put mismatches like this down to transcription errors (p. 566).</d-footnote></p> <p>Count everyone, and Clark’s official lead narrows to 8 votes, less than half a percent. Clark’s head-to-head lead over Bob shrinks to a single vote: 901 to 900, with no information from 27 voters.</p> <div class="table-responsive"> <table> <thead> <tr> <th>C against B</th> <th>Voters</th> <th>Prefer C</th> <th>Prefer B</th> <th>No preference shown</th> </tr> </thead> <tbody> <tr> <td>Experimental ballots</td> <td>1,567</td> <td><strong>793 (50.6%)</strong></td> <td>767 (48.9%)</td> <td>7 (0.4%)</td> </tr> <tr> <td>All voters</td> <td>1,828</td> <td><strong>901 (49.3%)</strong></td> <td>900 (49.2%)</td> <td>27 (1.5%)</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>B against C</th> <th>Experimental ballots</th> <th>All voters</th> <th>All voters, paper’s estimate</th> <th>All voters, possible range</th> </tr> </thead> <tbody> <tr> <td>Choose-One</td> <td>C+32 (2.0%)</td> <td>C+8 (0.4%)</td> <td> </td> <td> </td> </tr> <tr> <td>Head-to-head</td> <td>C+26 (1.7%)</td> <td>C+1 (0.1%)</td> <td>tie</td> <td>C+28 (1.5%) to B+26 (1.4%)</td> </tr> <tr> <td>Approval</td> <td>B+130 (8.3%)</td> <td>unknown</td> <td>B+170 (9.3%)</td> <td>C+2 (0.1%) to B+285 (15.5%)</td> </tr> </tbody> </table> </div> <p>The researchers then estimated what the missing ballots would have said. Using the same rate of approval per official vote, Bob’s lead in Approval grows to 170 votes, about 9.3% of voters.</p> <p>But splitting the 27 voters who didn’t reveal a preference like the rest of Alice’s voters makes the head-to-head a dead heat: 914 to 914. The authors say “No valid distinction between the two candidates is possible” (p. 559). Regenwetter and Grofman<d-cite key="regenwetterGrofman1998approvalBordaCondorcet"></d-cite> also couldn’t separate the two head-to-head when they reanalyzed the approval ballots in 1998.</p> <p>If this election had been held under a Condorcet rule, Clark would have won by one vote, with no certainty that Clark was the true pairwise winner. Approval, on the other hand, isn’t close at all.</p> <h3 id="e1-possible-range">E1 Possible Range</h3> <p>That said, an estimate isn’t a guarantee, so we can also ask what was <em>possible</em>. Suppose each of the 266 missing voters would have cast an <a href="../av-stratproof">admissible</a> ballot, meaning they approve of their first choice and never approve of their last choice. A missing Bob voter then either approves of only Bob, which is best for Bob, or of both Bob and Clark, which is best for Clark. Clark voters are the reverse. A missing Alice voter can approve of Alice and Bob, or of Alice and Clark.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Missing ballots</th> <th>Best case for B: approve</th> <th>Best case for C: approve</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>21 (7.9%)</td> <td>A and B</td> <td>A and C</td> </tr> <tr> <td>B</td> <td>134 (50.4%)</td> <td>B only</td> <td>B and C</td> </tr> <tr> <td>C</td> <td>111 (41.7%)</td> <td>B and C</td> <td>C only</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>Approvals</th> <th>Experimental ballots</th> <th>All voters, paper’s estimate</th> <th>All voters, possible range</th> </tr> </thead> <tbody> <tr> <td>B</td> <td><strong>1,038 (66.2%)</strong></td> <td><strong>1,224 (66.8%)</strong></td> <td>1,172 (63.9%) to 1,304 (71.1%)</td> </tr> <tr> <td>C</td> <td>908 (57.9%)</td> <td>1,054 (57.5%)</td> <td>1,019 (55.6%) to 1,174 (64.0%)</td> </tr> <tr> <td>Margin</td> <td>B+130 (8.3%)</td> <td>B+170 (9.3%)</td> <td>C+2 (0.1%) to B+285 (15.5%)</td> </tr> </tbody> </table> </div> <p>So Bob could have won by as many as 285 approvals, but it’s technically possible for Clark to have won by 2. That would take all 134 missing Bob voters approving of Clark, not a single one of the 111 missing Clark voters approving of Bob, and all 21 missing Alice voters approving of Clark but not Bob (with 1 vote of slack). On the experimental ballots, only 28% of Bob voters approved of Clark, 57% of Clark voters didn’t approve of Bob, and 16% of Alice voters approved of Clark but not Bob, so Clark winning in Approval among all voters is so absurdly unlikely that it can be considered practically impossible.</p> <p>The head-to-head can go either way much more easily. Depending on the 27 voters who gave no information, it ranges from Clark winning by 28 to Bob winning by 26.</p> <p>If we instead assume the missing voters approved like the experimental voters with the same official vote, as the paper does, we can put odds on each outcome:<d-footnote>Each missing voter approves like a random experimental voter with the same official vote. The approval rates are only estimates, so their uncertainty is included too. The head-to-head does the same for the 27 voters who gave no information, splitting them like Alice's other voters. The notebook has the details.</d-footnote></p> <div class="table-responsive"> <table> <thead> <tr> <th>B against C, all voters</th> <th>Approval</th> <th>Head-to-head</th> </tr> </thead> <tbody> <tr> <td>Expected margin (the paper’s estimate)</td> <td>B+170 (9.3%)</td> <td>tie</td> </tr> <tr> <td>Middle 95% of outcomes</td> <td>B+152 to B+186</td> <td>C+10 to B+12</td> </tr> <tr> <td>Standard deviations from a tie</td> <td>19.2</td> <td>0.1</td> </tr> <tr> <td>Chance B wins</td> <td>all but 1 in 10⁹⁷</td> <td>45.7%</td> </tr> <tr> <td>Chance of a tie</td> <td>less than 1 in 10⁹⁷</td> <td>13.9%</td> </tr> <tr> <td>Chance C wins</td> <td>less than 1 in 10⁹⁹</td> <td>40.4%</td> </tr> </tbody> </table> </div> <p>Despite the mathematically possible outcome that Clark is the winner in Approval among all voters, the odds of this are astronomically low based on our probabilistic model of how the missing voters would likely have cast their ballots with our assumption that they behaved like the experimental voters with the same official vote. In contrast, the head-to-head contest remains highly uncertain, and essentially a coin flip.</p> <h2 id="e2-one-seat-three-candidates">E2: One Seat, Three Candidates</h2> <p>In this election, plurality and Approval both pick Charlie, while Borda narrowly picks Bianca and the head-to-head is essentially a tie. Once again, though, Approval breaks a very close pairwise contest decisively.</p> <p>In E2, Andy is much more competitive than Alice was in E1, though still quite far behind Charlie and Bianca in terms of overall support.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Official votes</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>336 (24.4%)</td> </tr> <tr> <td>B</td> <td>493 (35.8%)</td> </tr> <tr> <td><strong>C</strong></td> <td><strong>525 (38.1%)</strong></td> </tr> <tr> <td>Margin</td> <td>C+32 (2.3%)</td> </tr> </tbody> </table> </div> <h3 id="e2-head-to-heads">E2 Head-to-Heads</h3> <p>If approval of one candidate but not another implies a head-to-head preference, then Charlie beats Bianca head-to-head by a single vote, 660 to 659, with 58 voters showing no preference. However, ignoring the voters who left the official ballot blank, despite apparent preference expressed on their approvals, leaves Bianca winning by a single vote, 655 to 654, with 45 voters showing no preference. Like E1 with all voters considered, the margin is razor-thin and could easily swing the other way depending on how the missing preferences are counted. I feel even less comfortable definitively declaring a winner in the head-to-head contest here than I did in E1.</p> <p>In E2, far more voters did not express a preference between the leading candidates, perhaps because the third candidate, Andy, was slightly more serious. Still, a strict majority express a preference for both Bianca and Charlie over Andy, so Andy is the unambiguous Condorcet loser.</p> <p>The numbers in the Charlie versus Bianca head-to-head use the inferred preferences derived from the approval ballots, as that uses the most complete information available about voter intentions. Andy’s voters preferred Bianca to Charlie, 162 to 129, which is what decimated Charlie’s plurality lead into a pairwise tie.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Matchup</th> <th>Winner</th> <th>Loser</th> <th>Margin</th> <th>No preference shown</th> </tr> </thead> <tbody> <tr> <td>C vs B</td> <td><strong>C: 660 (47.9%)</strong></td> <td>B: 659 (47.9%)</td> <td>C+1 (0.1%)</td> <td>58 (4.2%)</td> </tr> <tr> <td>C vs A</td> <td><strong>C: 774 (56.2%)</strong></td> <td>A: 521 (37.8%)</td> <td>C+253 (18.4%)</td> <td>82 (6.0%)</td> </tr> <tr> <td>B vs A</td> <td><strong>B: 782 (56.8%)</strong></td> <td>A: 511 (37.1%)</td> <td>B+271 (19.7%)</td> <td>84 (6.1%)</td> </tr> </tbody> </table> </div> <p>I do not believe there is a clear Condorcet winner in E2. Either Charlie or Bianca could have been the majority candidate, and we are missing too much information about the voters who did not express a preference between them.</p> <h3 id="e2-approvals">E2 Approvals</h3> <p>Similar to E1, Approval in E2 also breaks a very close contest between the leading candidates, decisively selecting Charlie despite the razor-thin head-to-head margin against Bianca.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Approvals</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>558 (40.5%)</td> </tr> <tr> <td>B</td> <td>713 (51.8%)</td> </tr> <tr> <td><strong>C</strong></td> <td><strong>768 (55.8%)</strong></td> </tr> <tr> <td>Margin</td> <td>C+55 (4.0%)</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Voters</th> <th>B, not C</th> <th>C, not B</th> <th>Both</th> <th>Neither</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>336</td> <td>37 (11.0%)</td> <td>45 (13.4%)</td> <td>45 (13.4%)</td> <td>209 (62.2%)</td> </tr> <tr> <td>B</td> <td>493</td> <td>291 (59.0%)</td> <td>4 (0.8%)</td> <td>168 (34.1%)</td> <td>30 (6.1%)</td> </tr> <tr> <td>C</td> <td>525</td> <td>0 (0.0%)</td> <td>332 (63.2%)</td> <td>158 (30.1%)</td> <td>35 (6.7%)</td> </tr> <tr> <td>None</td> <td>23</td> <td>4 (17.4%)</td> <td>6 (26.1%)</td> <td>10 (43.5%)</td> <td>3 (13.0%)</td> </tr> <tr> <td><strong>Total</strong></td> <td><strong>1,377</strong></td> <td><strong>332 (24.1%)</strong></td> <td><strong>387 (28.1%)</strong></td> <td><strong>381 (27.7%)</strong></td> <td><strong>277 (20.1%)</strong></td> </tr> </tbody> </table> </div> <p>In E1, there was a strong asymmetry between the willingness for Bob and Clark voters to approve the other leading candidate, with Clark’s supporters being much more likely to approve Bob than vice versa. In E2, this asymmetry is far less pronounced, with the approval rates between Bianca’s and Charlie’s supporters being much closer.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Voters</th> <th>Approved A</th> <th>Approved B</th> <th>Approved C</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>336</td> <td>320 (95.2%)</td> <td>82 (24.4%)</td> <td>90 (26.8%)</td> </tr> <tr> <td>B</td> <td>493</td> <td>98 (19.9%)</td> <td>459 (93.1%)</td> <td>172 (34.9%)</td> </tr> <tr> <td>C</td> <td>525</td> <td>128 (24.4%)</td> <td>158 (30.1%)</td> <td>490 (93.3%)</td> </tr> </tbody> </table> </div> <p>35% of Bianca’s voters approved Charlie, and 30% of Charlie’s voters approved Bianca. Further, while Andy’s voters preferred Bianca to Charlie in the rankings (162 ranked Bianca second compared to 129 ranked Charlie second), those second-place rankings turned into approvals less often. Slightly more of the Andy voters approved Charlie than Bianca (90 to 82). Despite being a more common second choice, Bianca simply was not able to earn as many approval votes as Charlie did from Andy’s voters.</p> <div class="pswp-gallery mt-3" id="nb-cell-e2-second-vs-approved-1"> <a href="/assets/img/notebook-cells/tims_1985/e2-second-vs-approved-1-1-81a850c6d7.png" data-pswp-width="1195" data-pswp-height="695" target="_blank"> <img src="/assets/img/notebook-cells/tims_1985/e2-second-vs-approved-1-1-81a850c6d7.png" class="img-fluid rounded z-depth-1" alt="Chart generated from notebook cell tagged 'e2-second-vs-approved'"> </a> </div> <p><br></p> <p>It seems reasonable to conclude that Charlie was actually more acceptable than Bianca across the electorate, although the difference is not as overwhelming as in E1. Either way, it appears that Approval broke the head-to-head tie in favor of a candidate with stronger support, even if that candidate lost the Borda count.</p> <h3 id="e2-rankings">E2 Rankings</h3> <p>Note here that because the following rankings table does not include voters who left the official ballot blank, Bianca is the Condorcet winner among these rankings (by one vote), and you need to consider the “strict approvals” (approving one candidate but not the other) on the experimental ballot by those who didn’t officially vote in E2 to get Charlie as the Condorcet winner (also by one vote). And I thought the 901 to 900 split in E1 was close!</p> <div class="table-responsive"> <table> <thead> <tr> <th>Ranking</th> <th>Voters</th> <th>Of their first choice’s voters</th> </tr> </thead> <tbody> <tr> <td>$C &gt; B &gt; A$</td> <td>284 (21.0%)</td> <td>54.1% of C</td> </tr> <tr> <td>$B &gt; C &gt; A$</td> <td>241 (17.8%)</td> <td>48.9% of B</td> </tr> <tr> <td>$B &gt; A &gt; C$</td> <td>181 (13.4%)</td> <td>36.7% of B</td> </tr> <tr> <td>$C &gt; A &gt; B$</td> <td>172 (12.7%)</td> <td>32.8% of C</td> </tr> <tr> <td>$A &gt; B &gt; C$</td> <td>162 (12.0%)</td> <td>48.2% of A</td> </tr> <tr> <td>$A &gt; C &gt; B$</td> <td>129 (9.5%)</td> <td>38.4% of A</td> </tr> <tr> <td>$B$</td> <td>71 (5.2%)</td> <td>14.4% of B</td> </tr> <tr> <td>$C$</td> <td>69 (5.1%)</td> <td>13.1% of C</td> </tr> <tr> <td>$A$</td> <td>45 (3.3%)</td> <td>13.4% of A</td> </tr> </tbody> </table> </div> <p>In E1, Clark was ranked last by 42% of Bob’s voters compared to 23% of Clark’s voters ranking Bob last. Here the analogous numbers are 37% of Bianca’s voters ranking Charlie last and 33% of Charlie’s voters ranking Bianca last, indicating that Charlie is not nearly as polarizing compared to Bianca as Clark was compared to Bob. We also have far more voters giving no second choice in E2 compared to E1: 185 versus 126, respectively.</p> <h3 id="e2-second-choice-weight">E2 Second-Choice Weight</h3> <p>With the ranked results so absurdly narrow, and the Condorcet result depending on inferring preference from approvals, it’s perhaps even more important here to consider the Borda count and second-choice weight to compare the overall support for the leading candidates beyond just the head-to-head contests.</p> <div class="pswp-gallery mt-3" id="nb-cell-e2-sweep-1"> <a href="/assets/img/notebook-cells/tims_1985/e2-sweep-1-1-a90545c1c9.png" data-pswp-width="1185" data-pswp-height="675" target="_blank"> <img src="/assets/img/notebook-cells/tims_1985/e2-sweep-1-1-a90545c1c9.png" class="img-fluid rounded z-depth-1" alt="Chart generated from notebook cell tagged 'e2-sweep'"> </a> </div> <p><br></p> <div class="table-responsive"> <table> <thead> <tr> <th>Voters with no second choice</th> <th>Experimental ballots</th> <th>All voters</th> </tr> </thead> <tbody> <tr> <td>No second-choice points</td> <td>B+12 (0.4%)</td> <td>C+20 (0.7%)</td> </tr> <tr> <td>Point split evenly between the two unranked candidates</td> <td>B+11 (0.4%)</td> <td>C+13 (0.4%)</td> </tr> <tr> <td>Split evenly, and voters with no official vote counted by their approvals</td> <td>B+8 (0.3%)</td> <td>C+16 (0.5%)</td> </tr> <tr> <td>Only 1 point for their first choice (modified Borda)</td> <td>B+10 (0.4%)</td> <td>C+6 (0.2%)</td> </tr> <tr> <td>Same second choices as their candidate’s other voters</td> <td>B+19.5 (0.7%)</td> <td>B+6.2 (0.2%)</td> </tr> <tr> <td>Best case for B</td> <td>B+126 (4.6%)</td> <td>B+218 (7.1%)</td> </tr> <tr> <td>Best case for C</td> <td>C+104 (3.8%)</td> <td>C+244 (7.9%)</td> </tr> </tbody> </table> </div> <p>On the experimental ballots, Bianca wins extremely narrowly under all three common ways of scoring voters with no second choice, since Bianca and Charlie had nearly identical numbers of bullet votes.</p> <p>This is quite interesting, because it means that in both E1 and E2, the Borda winner of the experimental ballots (Bob in E1, Bianca in E2) may not have been the Condorcet winner. Although, here in E2, the Condorcet winner is far more ambiguous. Still, Approval disagrees with Borda’s very narrow result in E2 among the experimental voters.</p> <p>We will discuss the Condorcet/Borda metric and how it compares to Approval in the <a href="#discussion">discussion</a>, but Approval is clearly not a stand-in for the Borda count.</p> <p>We can also see a much closer race than in E1. Here Bianca and Charlie were ranked first or second by 69% and 66% of the experimental voters, respectively. This is far closer than the 81% and 72% observed in E1 for Bob and Clark. Andy also has a much stronger showing than Alice here with 51% of the experimental voters ranking them first or second.</p> <h3 id="e2-all-voters">E2 All Voters</h3> <div class="table-responsive"> <table> <thead> <tr> <th>C against B</th> <th>Voters</th> <th>Prefer C</th> <th>Prefer B</th> <th>No preference shown</th> </tr> </thead> <tbody> <tr> <td>Experimental ballots</td> <td>1,377</td> <td><strong>660 (47.9%)</strong></td> <td>659 (47.9%)</td> <td>58 (4.2%)</td> </tr> <tr> <td>All voters</td> <td>1,536</td> <td><strong>728 (47.4%)</strong></td> <td>713 (46.4%)</td> <td>95 (6.2%)</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>B against C</th> <th>Experimental ballots</th> <th>All voters</th> <th>All voters, paper’s estimate</th> <th>All voters, possible range</th> </tr> </thead> <tbody> <tr> <td>Choose-One</td> <td>C+32 (2.3%)</td> <td>C+48 (3.1%)</td> <td> </td> <td> </td> </tr> <tr> <td>Head-to-head</td> <td>C+1 (0.1%)</td> <td>C+15 (1.0%)</td> <td>C+4 (0.3%)</td> <td>C+110 (7.2%) to B+80 (5.2%)</td> </tr> <tr> <td>Approval</td> <td>C+55 (4.0%)</td> <td>unknown</td> <td>C+70 (4.5%)</td> <td>C+179 (11.5%) to B+53 (3.4%)</td> </tr> </tbody> </table> </div> <p>Among all voters, the non-experimental ballots skewed very slightly towards Charlie, which made their plurality, head-to-head, and extrapolated approval results slightly more robust. Even so, the head-to-head is still extremely close.</p> <h3 id="e2-possible-range">E2 Possible Range</h3> <div class="table-responsive"> <table> <thead> <tr> <th>Official vote</th> <th>Missing ballots</th> <th>Best case for B: approve</th> <th>Best case for C: approve</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>50 (27.5%)</td> <td>A and B</td> <td>A and C</td> </tr> <tr> <td>B</td> <td>58 (31.9%)</td> <td>B only</td> <td>B and C</td> </tr> <tr> <td>C</td> <td>74 (40.7%)</td> <td>B and C</td> <td>C only</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>Approvals</th> <th>Experimental ballots</th> <th>All voters, paper’s estimate</th> <th>All voters, possible range</th> </tr> </thead> <tbody> <tr> <td>B</td> <td>713 (51.8%)</td> <td>801 (51.4%)</td> <td>771 (49.5%) to 895 (57.4%)</td> </tr> <tr> <td>C</td> <td><strong>768 (55.8%)</strong></td> <td><strong>871 (55.9%)</strong></td> <td>842 (54.0%) to 950 (60.9%)</td> </tr> <tr> <td>Margin</td> <td>C+55 (4.0%)</td> <td>C+70 (4.5%)</td> <td>C+179 (11.5%) to B+53 (3.4%)</td> </tr> </tbody> </table> </div> <p>Although the extrapolated results potentially make Charlie’s head-to-head matchup more robust (but still extremely close), the range of uncertainty due to the missing ballots remains significant.</p> <p>With the same assumptions as in E1:</p> <div class="table-responsive"> <table> <thead> <tr> <th>B against C, all voters</th> <th>Approval</th> <th>Head-to-head</th> </tr> </thead> <tbody> <tr> <td>Expected margin (the paper’s estimate)</td> <td>C+70 (4.5%)</td> <td>C+4 (0.3%)</td> </tr> <tr> <td>Middle 95% of outcomes</td> <td>C+55 to C+83</td> <td>C+26 to B+18</td> </tr> <tr> <td>Standard deviations from a tie</td> <td>9.8</td> <td>0.4</td> </tr> <tr> <td>Chance B wins</td> <td>less than 1 in 10²²</td> <td>32.1%</td> </tr> <tr> <td>Chance of a tie</td> <td>less than 1 in 10²²</td> <td>6.7%</td> </tr> <tr> <td>Chance C wins</td> <td>all but 1 in 10²²</td> <td>61.2%</td> </tr> </tbody> </table> </div> <p>The possible range is potentially misleading here for the approvals, but Charlie’s lead in approvals appears very robust. The head-to-head comparison, however, is more uncertain, like in E1. Charlie appears to be favored slightly, but not by very much. Bianca or Charlie could still plausibly be the Condorcet winner among all voters.</p> <h2 id="discussion">Discussion</h2> <p>The original paper essentially compared Approval to plurality, with Condorcet as a kind of alternative benchmark of lesser importance. But here, we investigated how the same experimental voters can potentially give different results under Approval versus various ranked voting methods.</p> <p>In the multi-winner contest E3 (see <a href="#appendix">Appendix</a>), bloc-Approval provided a decidedly more majoritarian outcome than bloc-plurality. But I think it’s the single-winner races that matter the most. E1 and E2 give us some very interesting insights.</p> <p>On the experimental ballots, each method’s winner and margin were:<d-footnote>The Condorcet margin is the winner's closest matchup, which is against Bob in E1. In E2, neither Bianca nor Charlie has over half the voters against the other. Charlie leads by 1 when the voters who left the race blank on the official ballot are counted by their approvals, and Bianca leads by 1 without them. The Borda margin is in points, with 2 for a first choice and 1 for a second, and no second-choice points from voters who didn't give one. The Borda percentage is out of the largest possible Borda margin: 2 points per voter, if every voter ranked the winner first and the runner-up last. The other common ways of handling those voters also have Bob and Bianca winning, by about 100 points in E1 and 10 in E2.</d-footnote></p> <div class="table-responsive"> <table> <thead> <tr> <th>Method</th> <th>E1</th> <th>E2</th> </tr> </thead> <tbody> <tr> <td>Plurality (official vote)</td> <td>C+32 (2.0%)</td> <td>C+32 (2.3%)</td> </tr> <tr> <td>Condorcet (closest head-to-head)</td> <td>C+26 (1.7%)</td> <td>Tie (C+1 or B+1)</td> </tr> <tr> <td>Borda count</td> <td>B+98 points (3.1%)</td> <td>B+12 points (0.4%)</td> </tr> <tr> <td>Approval</td> <td>B+130 (8.3%)</td> <td>C+55 (4.0%)</td> </tr> </tbody> </table> </div> <p>Plurality disagreed with <d-glossary key="borda_count">Borda</d-glossary> in both elections, and Approval sided with Borda in E1 and with plurality in E2. In E1, where the Condorcet winner was clear on the experimental ballots, Approval disagreed with Condorcet by electing Bob instead of Clark. So the Condorcet winner agreed with plurality (but more narrowly) and disagreed with Borda, which is a bit humorous, since Borda is generally believed to be more <d-glossary key="condorcet_efficiency">Condorcet-efficient</d-glossary> than plurality<d-cite key="merrill1988condorcetEfficiency"></d-cite>.</p> <p>If Bianca was the true Condorcet winner in E2, Approval would have surprisingly disagreed with Condorcet and Borda and agreed with plurality, whereas if Charlie was the Condorcet winner, Approval would have agreed with Condorcet and plurality but disagreed with Borda. Either way, we are dealing with a sample size of two elections, so we shouldn’t draw overly strong conclusions from this.</p> <p>Condorcet and Borda have competing philosophies: Condorcet focuses on head-to-head matchups and majority preference. This can overlook a candidate like Bob in E1, who may be broadly acceptable but loses narrowly to a more polarizing candidate in a direct matchup. Borda puts more value on who is actually the first or second choice of voters, with an assumption of equidistant preferences between ranks. But this can overstate the support for a candidate like Bianca in E2, who was ranked second by more voters than Charlie, but still didn’t earn as many approvals as Charlie did.</p> <p>Approval did not clearly align with either Condorcet or Borda. In E1, the Approval winner Bob was far less polarizing, and much more commonly a second choice. But Bianca was also more commonly a second choice in E2 than Charlie, and yet <em>lost</em> under Approval to Charlie. I think this highlights something more fundamental: that rankings are just the wrong tool to capture who is “broadly acceptable” to the electorate.</p> <div class="pswp-gallery mt-3" id="nb-cell-second-vs-approved-1"> <a href="/assets/img/notebook-cells/tims_1985/second-vs-approved-1-1-84e6417083.png" data-pswp-width="1492" data-pswp-height="695" target="_blank"> <img src="/assets/img/notebook-cells/tims_1985/second-vs-approved-1-1-84e6417083.png" class="img-fluid rounded z-depth-1" alt="Chart generated from notebook cell tagged 'second-vs-approved'"> </a> </div> <p>This is because Approval does not make assumptions about how a voter feels about the candidates based on their relative ranking alone. Just because a candidate is my second choice does not say anything about whether I find them acceptable or not. Nor does the fact that I prefer one candidate over another imply I find one, both, or neither of them acceptable. Ranked voting systems are simply not responsive to this information. They can only ask who you <em>prefer</em>, and not who you would <em>accept</em>.</p> <h3 id="who-could-have-won">Who Could Have Won?</h3> <p>But this acceptability question does not admit every candidate as potentially electable. Brams and Sanver<d-cite key="bramsSanver2006critical"></d-cite> give a test for which candidates sincere approval ballots could elect at all. Give a candidate their best case: everyone who ranks them last approves only their first choice, and everyone else approves them and anyone they like more. A candidate who still loses can’t win with sincere admissible ballots. On the experimental ballots:</p> <div class="table-responsive"> <table> <thead> <tr> <th>Election</th> <th>Best case for</th> <th>Approvals (A / B / C)</th> <th>Result</th> </tr> </thead> <tbody> <tr> <td>E1</td> <td>A</td> <td>608 / 692 / <strong>724</strong> </td> <td>loses to C by 116 (7.4%)</td> </tr> <tr> <td>E1</td> <td>B</td> <td>146 / <strong>1,260</strong> / 724</td> <td>wins by 536 (34.2%)</td> </tr> <tr> <td>E1</td> <td>C</td> <td>146 / 692 / <strong>1,130</strong> </td> <td>wins by 438 (28.0%)</td> </tr> <tr> <td>E2</td> <td>A</td> <td> <strong>689</strong> / 493 / 525</td> <td>wins by 164 (11.9%)</td> </tr> <tr> <td>E2</td> <td>B</td> <td>336 / <strong>939</strong> / 525</td> <td>wins by 414 (30.1%)</td> </tr> <tr> <td>E2</td> <td>C</td> <td>336 / 493 / <strong>895</strong> </td> <td>wins by 402 (29.2%)</td> </tr> </tbody> </table> </div> <p>In E1, Alice is unable to win with sincere admissible approval ballots, as they still lose to Clark by 116 votes even under the best-case scenario. But Andy, in E2, could have won. This highlights that E2 was a much closer three-way contest, where even the Condorcet loser had a path to victory, albeit a much narrower one than for the top two candidates.</p> <p>This does assume that voters who did not rank more than one candidate would only approve their first choice, consistent with the definition of sincere admissible ballots if we assume that unranked candidates are tied at the bottom of the voter’s preference ordering. Alice’s inability to win in E1 rests on this assumption. Approving all or none of the candidates wouldn’t change it either, since that adds the same to every candidate.</p> <h3 id="if-the-approvals-had-counted">If the Approvals Had Counted</h3> <p>Now, one might object that the approvals in the TIMS elections were nonbinding, so we can’t know how voters would approve with the outcome truly on the line. If anything, strategic voting would have likely made the outcome <em>more</em> majoritarian.</p> <p>Had voters used the <d-glossary key="leader_rule">leader rule</d-glossary> (see <a href="../leader-rule">this post</a>) with Bob and Clark (or Bianca and Charlie in E2) as the top two, then the true Condorcet winner would have been elected in both E1 and E2 (whichever candidate actually was the Condorcet winner), since the approvals would have reflected the pairwise preferences between the top two candidates exactly, and the distant third candidate could not have caught up in these specific scenarios.</p> <p>All of that said, the approval margin in E1 is so substantial that even if we had fairly widespread strategic voting, I find it somewhat unlikely that the outcome would have flipped.</p> <p>Work by Merrill<d-cite key="merrill1988strategicVoting"></d-cite> also suggests that Approval’s <d-glossary key="condorcet_efficiency">Condorcet efficiency</d-glossary> increases when voters become strategic (up to about 97-99+% depending on the specific model and number of candidates).</p> <h3 id="did-approval-pick-a-better-winner">Did Approval Pick a Better Winner?</h3> <p>In E1, which is the better winner? Clark, who just slightly over half the experimental voters preferred, or Bob, who nearly two-thirds of experimental voters said they approved of?</p> <p>My personal stance is that if a Condorcet winner loses under Approval because another candidate was able to earn broader support, then that Condorcet winner may not have been the best choice in the first place.</p> <p>However, in practice, <a href="https://www.equalvote.org/approval" rel="external nofollow noopener noreferrer" target="_blank">many reformers</a> (including myself) prefer to use Approval with a top-2 runoff<d-cite key="ogren2022approvalRunoff"></d-cite>, as St. Louis does today<d-cite key="sargent2025stlouis"></d-cite>. This would have likely resulted in the election of the Condorcet winners in both E1 and E2 (whoever they truly were).</p> <p>Support for a top-2 runoff is an admission that pairwise dominance is predictive of being a “better” candidate by nearly every metric, and deserves real weight. To follow this logic further, one could pair Approval with a top-3 Condorcet runoff, using something like the <a href="../better-choices">Better Choices</a> proposal. Rather than being competitors, I think Approval and Condorcet methods could go together like chocolate and peanut butter. Let Approval narrow the potentially crowded field, and use a straightforward Condorcet method to select the final winner from the top candidates.</p> <p>Usually Condorcet winners do turn out to be the most broadly acceptable choice. I believe that E1 is a genuine exception, and not the norm. <d-glossary key="vse">VSE</d-glossary> simulations consistently put Condorcet methods at the top when voters are simulated to be honest<d-cite key="quinn2017vseSummary"></d-cite>. But Approval can weed out the more polarizing Condorcet winners, when there are more broadly acceptable alternatives available.</p> <p>In a 1991 paper, Merrill and Tideman<d-cite key="merrillTideman1991efficiency"></d-cite> used survey data to simulate Approval and Condorcet elections. A strategic model of Approval agreed with Condorcet in 94/96 of the elections, and picked a higher utility candidate in both of the two disagreements. In those disagreements, the polarizing Condorcet winner was third place or lower in the initial Approval ranking, where a top-two runoff would have likely eliminated them before the final round.</p> <h3 id="final-thoughts">Final Thoughts</h3> <p>So we get a strange dichotomy where Approval tends to elect Condorcet candidates anyway, as it may have done in E2, and does so more often when voters are strategic. But Approval may also find candidates with <em>broader support</em> when voters are honest, as I believe it did in E1. It can also, as we saw in E1 among all voters and the experimental E2 electorate, decisively break ties or near-ties in favor of the more broadly acceptable candidate.</p> <p>It is worth giving Condorcet methods their due in a future blog post. But for now, it suffices to say that there is a strong theoretical case for their use, even if Approval is simpler, more practical, and essentially as effective in practice.</p> <p>That said, if I had to pick just one question to ask voters, it would be who they find acceptable, rather than who they prefer in a head-to-head matchup.</p> <p>TIMS went on to adopt Approval voting for its elections in 1987, and it is still used by the current form of the organization (INFORMS) <a href="https://connect.informs.org/discussion/informs-election-is-now-open-for-the-2027-board-of-directo" rel="external nofollow noopener noreferrer" target="_blank">today</a>. Perhaps we should follow their lead and consider Approval voting for our own elections. If you live in California, there is a <a href="https://californiaapproves.org/r/19PK3J" rel="external nofollow noopener noreferrer" target="_blank">ballot initiative</a> to implement Approval voting for statewide elections that I am working to support.</p> <h2 id="appendix">Appendix</h2> <p>The last election, E3, is very different from the previous ones because it involves a multi-winner contest, with two seats available and five candidates competing. Hence, I have left it in the appendix rather than integrating it into the main narrative.</p> <h3 id="e3-two-seats-five-candidates">E3: Two Seats, Five Candidates</h3> <p>On the official ballot, voters were asked to vote for two candidates.<d-footnote>So the official percentages add up to nearly 200%. Some voters only picked one. They count in the official totals for all voters, but the paper leaves them out of its table for the experimental ballots, so that column only covers the 1,296 who picked exactly two. The approvals cover all 1,380 voters the paper counts for this race. On just those 1,296 voters, Approval still elects B (894) and C (683).</d-footnote> So this was bloc-plurality, rather than something like single non-transferable vote (a multi-winner system where voters would only be allowed to cast one vote each but the top two candidates would win, like <a href="../ca-top-2">California’s all-candidate primary</a>).</p> <p>Unfortunately, the paper does not give the full rankings or missing ballots in enough detail for a thorough analysis, so the analysis I was able to do is limited.</p> <h4 id="e3-results">E3 Results</h4> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Official votes, all voters</th> <th>Official votes, experimental ballots</th> <th>Approvals</th> <th>Head-to-head wins</th> </tr> </thead> <tbody> <tr> <td>A</td> <td><strong>679 (38.8%)</strong></td> <td><strong>533 (41.1%)</strong></td> <td>669 (48.5%)</td> <td>1</td> </tr> <tr> <td>B</td> <td><strong>937 (53.6%)</strong></td> <td><strong>743 (57.3%)</strong></td> <td><strong>956 (69.3%)</strong></td> <td><strong>4</strong></td> </tr> <tr> <td>C</td> <td>651 (37.2%)</td> <td>521 (40.2%)</td> <td><strong>715 (51.8%)</strong></td> <td><strong>3</strong></td> </tr> <tr> <td>D</td> <td>670 (38.3%)</td> <td>491 (37.9%)</td> <td>685 (49.6%)</td> <td>2</td> </tr> <tr> <td>E</td> <td>391 (22.4%)</td> <td>304 (23.5%)</td> <td>483 (35.0%)</td> <td>0</td> </tr> <tr> <td>Margin for the second seat</td> <td>A+9 (0.5%) over D</td> <td>A+12 (0.9%) over C</td> <td>C+30 (2.2%) over D</td> <td> </td> </tr> </tbody> </table> </div> <p>The official results elected B comfortably and A very narrowly by just nine or twelve votes, while Approval would have elected B and C. C was a far more robust head-to-head option than A, despite only getting fourth place in the official results. In fact, A only defeated the Condorcet loser E and got <em>fourth</em> place in Approval.</p> <p>Only 14% of those who didn’t vote for A approved of A, which was much lower than the corresponding percentages for C and D, at 23% and 20% respectively (Fishburn and Little p. 562).</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>Official votes</th> <th>Approved by own voters</th> <th>Approved by everyone else</th> <th>Approvals</th> </tr> </thead> <tbody> <tr> <td>A</td> <td>533</td> <td>522</td> <td>107 of 763 (14.0%)</td> <td>629</td> </tr> <tr> <td>B</td> <td>743</td> <td>728</td> <td>166 of 553 (30.0%)</td> <td>894</td> </tr> <tr> <td>C</td> <td>521</td> <td>505</td> <td>178 of 775 (23.0%)</td> <td>683</td> </tr> <tr> <td>D</td> <td>491</td> <td>475</td> <td>158 of 805 (19.6%)</td> <td>633</td> </tr> <tr> <td>E</td> <td>304</td> <td>292</td> <td>182 of 992 (18.3%)</td> <td>474</td> </tr> </tbody> </table> </div> <h4 id="e3-head-to-heads">E3 Head-to-Heads</h4> <p>Each cell shows how many voters preferred the row’s candidate to the column’s.<d-footnote>These percentages are out of all 1,579 experimental ballots that were returned, because the paper doesn't say how many voters its E3 head-to-heads cover. It can't be the 1,380 it counts for approvals, since 1,394 voters showed a preference between A and B. So the voters missing from each matchup include anyone who skipped this race, as well as those who showed no preference.</d-footnote></p> <div class="table-responsive"> <table> <thead> <tr> <th> </th> <th>vs B</th> <th>vs C</th> <th>vs D</th> <th>vs A</th> <th>vs E</th> </tr> </thead> <tbody> <tr> <td><strong>B</strong></td> <td> </td> <td><strong>854 (54.1%)</strong></td> <td><strong>854 (54.1%)</strong></td> <td><strong>844 (53.5%)</strong></td> <td><strong>1,006 (63.7%)</strong></td> </tr> <tr> <td><strong>C</strong></td> <td>513 (32.5%)</td> <td> </td> <td><strong>701 (44.4%)</strong></td> <td><strong>708 (44.8%)</strong></td> <td><strong>823 (52.1%)</strong></td> </tr> <tr> <td><strong>D</strong></td> <td>536 (33.9%)</td> <td>624 (39.5%)</td> <td> </td> <td><strong>673 (42.6%)</strong></td> <td><strong>803 (50.9%)</strong></td> </tr> <tr> <td><strong>A</strong></td> <td>550 (34.8%)</td> <td>665 (42.1%)</td> <td>652 (41.3%)</td> <td> </td> <td><strong>750 (47.5%)</strong></td> </tr> <tr> <td><strong>E</strong></td> <td>359 (22.7%)</td> <td>476 (30.1%)</td> <td>487 (30.8%)</td> <td>507 (32.1%)</td> <td> </td> </tr> </tbody> </table> </div> <p>Interestingly, the ranking by approvals would have matched the ranking by <d-glossary key="copeland_score">Copeland scores</d-glossary> exactly (that is, a candidate got more approvals than another if and only if they won the head-to-head matchup against them). This is not guaranteed to happen in general, except on the <a href="../condorcet-approval">approval ballots themselves</a>, so it’s funny to see it occur here as well. This does suggest that approvals are at least somewhat reflective of head-to-head strength among the candidates.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Rank</th> <th>Copeland score</th> <th>Approvals</th> </tr> </thead> <tbody> <tr> <td>1</td> <td>B: 4</td> <td>B: 956 (69.3%)</td> </tr> <tr> <td>2</td> <td>C: 3</td> <td>C: 715 (51.8%)</td> </tr> <tr> <td>3</td> <td>D: 2</td> <td>D: 685 (49.6%)</td> </tr> <tr> <td>4</td> <td>A: 1</td> <td>A: 669 (48.5%)</td> </tr> <tr> <td>5</td> <td>E: 0</td> <td>E: 483 (35.0%)</td> </tr> </tbody> </table> </div> <p>We can look at the first choices from the experimental ballot rankings to get a sense of who might have won under single non-transferable vote, but this gives the same ranking of candidates as the official votes in the experimental ballots, with B first, A second, C third, D fourth, and E last. Limiting voters to vote for one instead of two candidates would not appear to have changed anything here.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Candidate</th> <th>First choices</th> </tr> </thead> <tbody> <tr> <td>A</td> <td><strong>337 (23.7%)</strong></td> </tr> <tr> <td>B</td> <td><strong>443 (31.2%)</strong></td> </tr> <tr> <td>C</td> <td>266 (18.7%)</td> </tr> <tr> <td>D</td> <td>259 (18.2%)</td> </tr> <tr> <td>E</td> <td>103 (7.3%)</td> </tr> <tr> <td>Margin for the second seat</td> <td>A+71 (5.0%) over C</td> </tr> </tbody> </table> </div> <p>Despite A’s poor head-to-head performance, A was a candidate with very cohesive minority and plurality support. Hence, bloc-plurality may have given a more <em>proportional</em> but less majoritarian outcome than bloc-Approval (as Fishburn and Little themselves note, p. 563), which might be <em>too</em> good at finding the center of public opinion to give cohesive minorities representation as a multi-winner method.</p> <p>B was an unambiguous Condorcet winner, as it defeated every other candidate head-to-head with over half of all returned ballots. None of the head-to-head matchups among C, D, and A reached a majority, so they are slightly more ambiguous.</p> <h4 id="e3-proportional-approval">E3 Proportional Approval</h4> <p>I did run the ballots under proportional approval methods (<d-glossary key="proportional_approval_voting">PAV</d-glossary> and <d-glossary key="sequential_proportional_approval_voting">SPAV</d-glossary>) to see if the B and A combination was actually more proportional than the bloc-Approval outcome, which elected B and C.<d-footnote>This uses the paper's Table 9, which only covers the 1,296 voters who officially picked exactly two candidates. As many as 84 other approval ballots could be missing, which is enough to change who wins the second seat.</d-footnote></p> <p>Standard harmonic weighting left the outcome unchanged from bloc-Approval, electing B and C, with D the runner-up rather than A. <d-glossary key="sainte_lague_method">Sainte-Laguë</d-glossary> weighting, which gives less weight to subsequent approvals, elected B and D instead. But the B and A combination was absurdly close to B and D, and above B and C, making the bloc-plurality outcome at the very least not offensively inferior in terms of proportional representation. That said, D remained consistently above A as a more proportional choice for the second seat.</p> <div class="table-responsive"> <table> <thead> <tr> <th>Second seat, after B wins the first</th> <th>Approval</th> <th>SPAV, standard</th> <th>SPAV, Sainte-Laguë</th> </tr> </thead> <tbody> <tr> <td>C</td> <td><strong>683</strong></td> <td><strong>445.5</strong></td> <td>366.3</td> </tr> <tr> <td>D</td> <td>633</td> <td>439.5</td> <td><strong>375.0</strong></td> </tr> <tr> <td>A</td> <td>629</td> <td>437.5</td> <td>373.7</td> </tr> <tr> <td>E</td> <td>474</td> <td>322.5</td> <td>272.0</td> </tr> <tr> <td>Margin</td> <td>C+50 over D</td> <td>C+6 over D</td> <td>D+1.3 over A</td> </tr> </tbody> </table> </div> <div class="table-responsive"> <table> <thead> <tr> <th>Winners</th> <th>PAV, standard</th> <th>PAV, Sainte-Laguë</th> <th>Voters who approved at least one</th> </tr> </thead> <tbody> <tr> <td>B and C</td> <td><strong>1,339.5</strong></td> <td>1,260.3</td> <td>1,102 (85.0%)</td> </tr> <tr> <td>B and D</td> <td>1,333.5</td> <td><strong>1,269.0</strong></td> <td><strong>1,140 (88.0%)</strong></td> </tr> <tr> <td>B and A</td> <td>1,331.5</td> <td>1,267.7</td> <td><strong>1,140 (88.0%)</strong></td> </tr> <tr> <td>B and E</td> <td>1,216.5</td> <td>1,166.0</td> <td>1,065 (82.2%)</td> </tr> </tbody> </table> </div> <p>C’s performance under Sainte-Laguë weighting was notably weaker than under standard harmonic weighting. C had a high degree of overlap with B, with 475 of C’s 683 approvals coming from voters who also approved B, compared to 387 of 633 for D and 383 of 629 for A. Choosing B and C also leaves more voters without any of their approved candidates elected (194 voters), compared to B and D or B and A each leaving 156 voters without representation.</p> <p>Surprisingly, C still wins under standard harmonic weighting because their support was sufficiently broad that it outweighed the concentration of approvals among B supporters. This makes B and C defensible as a relatively proportional choice, although it’s easy to argue that B and D would be more proportional.</p> </d-article> <d-appendix> <d-footnote-list></d-footnote-list> <d-citation-list></d-citation-list> <d-glossary-list></d-glossary-list> </d-appendix> <d-bibliography src="/assets/bibliography/voting.bib"></d-bibliography> <d-article> <h2 class="text-3xl font-semibold mb-4 mt-12">enjoy this article?</h2> <p class="mb-2" style="margin-top: 1.5rem !important">subscribe to be notified of future articles:</p> <div class="newsletter-form-container"> <div class="newsletter-card"> <div class="newsletter-main"> <p class="newsletter-eyebrow">newsletter</p> <h3 class="newsletter-title">join <a href="https://buttondown.com/eigentaylor" target="_blank" rel="noopener noreferrer"><b>the eigenletter</b></a> </h3> <p class="newsletter-subtitle">get an email when i publish something</p> <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/eigentaylor" method="POST" style="justify-content: flex-start"> <label class="newsletter-form-label" for="bd-email-eigentaylor-preview-tims-1985">Email address</label> <input class="newsletter-form-input" name="email" id="bd-email-eigentaylor-preview-tims-1985" type="email" placeholder="you@example.com" required=""> <button type="submit" class="newsletter-form-button" style="justify-content: flex-start"> Subscribe </button> <button type="button" class="newsletter-loading-button" style="justify-content: flex-start"> Please wait... </button> </form> <div class="newsletter-success" style="justify-content: flex-start"> <p class="newsletter-success-message">You're subscribed!</p> </div> <div class="newsletter-error" style="justify-content: flex-start"> <p class="newsletter-error-message">Oops! Something went wrong, please try again</p> </div> <button class="newsletter-back-button" type="button" onmouseout='this.style.textDecoration="none"' onmouseover='this.style.textDecoration="underline"'> ← Back </button> <p class="newsletter-powered-by"> <a href="https://buttondown.com/refer/eigentaylor" target="_blank" rel="noopener noreferrer"> powered by buttondown. </a> </p> </div> </div> </div> <noscript> <style>.newsletter-form-container{display:none}</style> </noscript> <p class="mb-2">and here are some related posts you might like to read next:</p> <ul class="list-disc pl-8"> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="https://www.youtube.com/watch?v=-DxBhb8FkJI" target="_blank" rel="external nofollow noopener noreferrer">Arrow’s Impossibility Theorem: Pulling Infinitely Many Voters Out of a Hat</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="https://www.youtube.com/watch?v=SPf8cV7UO5c" target="_blank" rel="external nofollow noopener noreferrer">Can Dan Sullivan Spoil Dan Sullivan?</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="https://buttondown.com/eigentaylor/archive/youtube-channel-california-approval-campaign/" target="_blank" rel="external nofollow noopener noreferrer">YouTube Channel + California Approval Campaign</a> <svg width="1rem" height="1rem" viewbox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"> <path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path> </svg> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/uncap/">Uncapping the House Doesn't Have to Be Radical</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/better-choices-strategy/">Strategic Resilience of the Better Choices System</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/better-choices/">Better Choices Has a Neat Idea</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/ca-top-2/">Dear California, the Top-2 Is Not the Problem</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/leader-rule/">The Leader Rule in Approval Voting</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/av-stratproof/">Is Approval Voting Strategyproof?</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/arrows/">Arrow's Impossibility Theorem</a> </li> </ul> <br> <hr> <br> <div class="author-bio-card"> <p class="author-bio-eyebrow">about the author</p> <div class="author-bio-text"> <p>Taylor Eigen Fisher is a mathematician, tutor, and advocate for Approval voting. They received their master’s degree in mathematics from UC Riverside and volunteer with the Equal Vote Coalition.</p> </div> </div> </d-article> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Taylor Eigen Fisher. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener noreferrer">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener noreferrer" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener noreferrer">GitHub Pages</a>. Last updated: December 23, 2026. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script> <script src="/assets/js/nav-toggle.js"></script> <script src="/assets/js/distillpub/site-overrides.js"></script> <script src="/assets/js/distill-read-time.js"></script> <script defer src="/assets/js/proof-disclosure.js" type="text/javascript"></script> <script defer src="/assets/js/reload-state.js" type="text/javascript"></script> <script defer src="/assets/js/live-update-banner.js" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/assets/js/tooltips-setup.js"></script> <script src="/assets/js/glossary.js" defer></script> <script src="/assets/js/no_defer.js"></script> <script defer src="/assets/js/common.js"></script> <script defer src="/assets/js/copy_code.js" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script type="module">
+  import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.min.js";
+  import PhotoSwipe from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.min.js";
+  const photoswipe = new PhotoSwipeLightbox({
+    gallery: ".pswp-gallery",
+    children: "a",
+    pswpModule: PhotoSwipe,
+  });
+  photoswipe.init();
+</script> <script defer src="/assets/js/progress-bar.js" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+    var backToTopBtn = document.getElementById('back-to-top');
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', function () {
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
+    }
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "my random projects",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-teaching",
+          title: "teaching",
+          description: "Classes I have officially tutored or TA'd for",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/teaching/";
+          },
+        },{id: "post-arrow-s-impossibility-theorem-pulling-infinitely-many-voters-out-of-a-hat",
+        
+          title: "Arrow’s Impossibility Theorem: Pulling Infinitely Many Voters Out of a Hat \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
+        
+        description: "A talk I gave to the CSUN Math Club on Arrow's Theorem, and how having infinitely many voters gets around it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://www.youtube.com/watch?v=-DxBhb8FkJI", "_blank");
+          
+        },
+      },{id: "post-can-dan-sullivan-spoil-dan-sullivan",
+        
+          title: "Can Dan Sullivan Spoil Dan Sullivan? \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
+        
+        description: "Two Dan Sullivans, one Alaska Senate race, and the difference between weak and strong spoilers.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://www.youtube.com/watch?v=SPf8cV7UO5c", "_blank");
+          
+        },
+      },{id: "post-youtube-channel-california-approval-campaign",
+        
+          title: "YouTube Channel + California Approval Campaign \u003csvg width=\"1.2rem\" height=\"1.2rem\" top=\".5rem\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"\u003e\u003cpath d=\"M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9\" class=\"icon_svg-stroke\" stroke=\"#999\" stroke-width=\"1.5\" fill=\"none\" fill-rule=\"evenodd\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\u003e\u003c/path\u003e\u003c/svg\u003e",
+        
+        description: "A new YouTube channel, and the campaign to bring Approval voting to California's primary.",
+        section: "Posts",
+        handler: () => {
+          
+            window.open("https://buttondown.com/eigentaylor/archive/youtube-channel-california-approval-campaign/", "_blank");
+          
+        },
+      },{id: "post-uncapping-the-house-doesn-39-t-have-to-be-radical",
+        
+          title: "Uncapping the House Doesn't Have to Be Radical",
+        
+        description: "A simple deterministic way to increase the House size that solves a number of issues.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/uncap/";
+          
+        },
+      },{id: "post-strategic-resilience-of-the-better-choices-system",
+        
+          title: "Strategic Resilience of the Better Choices System",
+        
+        description: "A model of manipulability in the Better Choices voting system, and why it's so difficult to game.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/better-choices-strategy/";
+          
+        },
+      },{id: "post-better-choices-has-a-neat-idea",
+        
+          title: "Better Choices Has a Neat Idea",
+        
+        description: "What I like about the system proposed by Better Choices, and my concerns.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/better-choices/";
+          
+        },
+      },{id: "post-dear-california-the-top-2-is-not-the-problem",
+        
+          title: "Dear California, the Top-2 Is Not the Problem",
+        
+        description: "Many reforms are being proposed for California, but only Approval voting in the primary will address the real issue.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/ca-top-2/";
+          
+        },
+      },{id: "post-the-leader-rule-in-approval-voting",
+        
+          title: "The Leader Rule in Approval Voting",
+        
+        description: "An explanation of Laslier's leader rule strategy in Approval voting, and its positive ramifications.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/leader-rule/";
+          
+        },
+      },{id: "post-is-approval-voting-strategyproof",
+        
+          title: "Is Approval Voting Strategyproof?",
+        
+        description: "Well yes, but actually no. Unless...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/av-stratproof/";
+          
+        },
+      },{id: "post-arrow-39-s-impossibility-theorem",
+        
+          title: "Arrow's Impossibility Theorem",
+        
+        description: "Walkthrough and proof of the theorem that proves ranked voting systems cannot satisfy seemingly reasonable properties, unless you have infinitely many voters!",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/arrows/";
+          
+        },
+      },{id: "post-independence-of-irrelevant-alternatives",
+        
+          title: "Independence of Irrelevant Alternatives",
+        
+        description: "A brief exploration of the Independence of Irrelevant Alternatives (IIA) condition in voting systems, and why its absence makes voting systems behave irrationally.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/iia/";
+          
+        },
+      },{id: "post-is-the-condorcet-winner-the-true-compromise",
+        
+          title: "Is the Condorcet Winner the True Compromise?",
+        
+        description: "A Condorcet winner may not be a true consensus candidate. Approval voting can find consensus with a simpler ballot.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/why-condorcet/";
+          
+        },
+      },{id: "post-why-i-currently-only-support-approval",
+        
+          title: "Why I Currently Only Support Approval",
+        
+        description: "Why Approval voting is the only system I trust to push for right now.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/approval-only/";
+          
+        },
+      },{id: "post-approval-is-the-perfect-condorcet-method",
+        
+          title: "Approval is the Perfect Condorcet Method",
+        
+        description: "Approval is a perfect Condorcet method, and I have permanently solved the Condorcet paradox. April Fools!",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/condorcet-approval/";
+          
+        },
+      },{id: "post-the-gibbard-satterthwaite-theorem",
+        
+          title: "The Gibbard-Satterthwaite Theorem",
+        
+        description: "A walkthrough and proof of the theorem that proves ranked voting systems must be susceptible to strategic voting.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/gibbard-satt/";
+          
+        },
+      },{id: "post-it-39-s-time-to-ditch-rcv-embrace-approval-voting",
+        
+          title: "It's Time to Ditch RCV, Embrace Approval Voting",
+        
+        description: "It has been tried, and it has failed. Ranked-choice voting must go before it poisons the well for all electoral reform.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/ditch-rcv/";
+          
+        },
+      },{id: "post-approval-voting-is-the-only-condorcet-consistent-score-method",
+        
+          title: "Approval voting is the Only Condorcet-Consistent SCORE Method",
+        
+        description: "A proof that Approval voting is the unique score aggregation voting method that always elects the Condorcet winner induced by the ballot data.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/consistentcardinal/";
+          
+        },
+      },{id: "post-a-practical-case-for-approval-voting",
+        
+          title: "A Practical Case for Approval Voting",
+        
+        description: "It's not just mathematically elegant, it's the most practical solution for our electoral problems.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/practicalapproval/";
+          
+        },
+      },{id: "post-the-lichtman-perception-paradox",
+        
+          title: "The Lichtman Perception Paradox",
+        
+        description: "A mathematician's take on Allan Lichtman's keys to the White House.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/lichtman/";
+          
+        },
+      },{id: "post-why-do-we-row-reduce-what-is-a-matrix",
+        
+          title: "Why do we row reduce? What IS a matrix?",
+        
+        description: "What does the RREF tell us, and why do we spend so much time on it? Why do we define matrix multiplication the way we do?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/rref/";
+          
+        },
+      },{id: "post-introduction-to-least-squares-part-2-electric-boogaloo",
+        
+          title: "Introduction to Least Squares Part 2 (Electric Boogaloo)",
+        
+        description: "Why the heck do we multiply by the transpose",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/leastsquarespart2/";
+          
+        },
+      },{id: "post-the-wonderful-world-of-projectors",
+        
+          title: "The Wonderful World of Projectors",
+        
+        description: "They're cool, I promise!",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/projectors/";
+          
+        },
+      },{id: "post-constant-coefficient-odes-made-simple-with-linear-operators",
+        
+          title: "Constant Coefficient ODEs Made Simple with Linear Operators",
+        
+        description: "No more guessing. The linear algebra perspective makes everything obvious.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/linalglinconstcoef/";
+          
+        },
+      },{id: "post-in-defense-of-cramer-39-s-rule",
+        
+          title: "In Defense of Cramer's Rule",
+        
+        description: "(and determinants)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/cramers/";
+          
+        },
+      },{id: "post-change-of-basis",
+        
+          title: "Change of Basis",
+        
+        description: "the most confusing thing in linear algebra (don't @ me)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/changeofbasis/";
+          
+        },
+      },{id: "post-linear-constant-coefficient-odes",
+        
+          title: "Linear Constant Coefficient ODEs",
+        
+        description: "the most important topic in an ODE class",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/linconstcoef/";
+          
+        },
+      },{id: "post-integrating-factors-explained",
+        
+          title: "Integrating Factors Explained",
+        
+        description: "the most common way to solve first order linear ODE's",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/integratingfactor/";
+          
+        },
+      },{id: "post-bases-for-the-fundamental-spaces-of-a-matrix",
+        
+          title: "Bases for the fundamental spaces of a matrix",
+        
+        description: "a lot of students struggle with this so here. row space, column space, null space, and left null space.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/rowcolspace/";
+          
+        },
+      },{id: "post-series-solutions-done-quick",
+        
+          title: "Series Solutions Done Quick",
+        
+        description: "the fast way to do series solutions. no reindexing required.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/seriessolutions/";
+          
+        },
+      },{id: "post-column-and-row-perspective",
+        
+          title: "Column and Row Perspective",
+        
+        description: "How to simplify matrix multiplication with the best perspectives (and also find certain inverse matrices fast!)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/columnperspective/";
+          
+        },
+      },{id: "post-new-ways-to-calculate-normalized-solutions-to-linear-constant-coefficient-differential-equations",
+        
+          title: "New Ways to Calculate Normalized Solutions to Linear Constant-Coefficient Differential Equations",
+        
+        description: "The fastest way for a computer, and a fast way by hand.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/newnormalized/";
+          
+        },
+      },{id: "post-systems-of-linear-difference-equations",
+        
+          title: "Systems of Linear Difference Equations",
+        
+        description: "Like systems of ODEs, but discrete 👀",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/discretesystems/";
+          
+        },
+      },{id: "post-matrix-exponential-formulas-for-2x2-matrices",
+        
+          title: "Matrix Exponential Formulas for 2x2 Matrices",
+        
+        description: "Who needs eigenvectors?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2x2ezmatrixexp/";
+          
+        },
+      },{id: "post-2x2-matrix-exponential-formulas-with-differential-equations",
+        
+          title: "2x2 Matrix Exponential Formulas with Differential Equations",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2x2matrixexpwde/";
+          
+        },
+      },{id: "post-solving-systems-of-first-order-odes-like-a-baller",
+        
+          title: "Solving systems of first-order ODEs like a baller",
+        
+        description: "some ballin' tips and tricks",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/firstordersystemsquick/";
+          
+        },
+      },{id: "post-shortcuts-for-finding-eigenvalues-and-eigenvectors",
+        
+          title: "Shortcuts for Finding Eigenvalues and Eigenvectors",
+        
+        description: "diagonalization speedrun, let's go",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/eigentricks/";
+          
+        },
+      },{id: "post-easily-solving-autonomous-ivps-off-the-origin",
+        
+          title: "Easily Solving Autonomous IVPs Off the Origin",
+        
+        description: "Easily solving linear homogeneous constant coefficient initial problems when the initial point is not t=0",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/autonomousivps/";
+          
+        },
+      },{id: "post-introduction-to-least-squares",
+        
+          title: "Introduction to Least Squares",
+        
+        description: "How to find the best solution for an inconsistent system",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/leastsquares/";
+          
+        },
+      },{id: "post-finding-taylor-series-of-polynomials-using-synthetic-division",
+        
+          title: "Finding Taylor Series of Polynomials Using Synthetic Division",
+        
+        description: "Wait you can do that? YUP",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/synthetictaylor/";
+          
+        },
+      },{id: "post-a-formula-for-some-particular-solutions",
+        
+          title: "A Formula for Some Particular Solutions",
+        
+        description: "Yet another obnoxious formula for solutions to constant coefficient nonhomogeneous ODE's with common forcing functions.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/exppolynonhomo/";
+          
+        },
+      },{id: "post-matrix-exponentials-using-differential-equations",
+        
+          title: "Matrix Exponentials Using Differential Equations",
+        
+        description: "ok",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/matrixexpwde/";
+          
+        },
+      },{id: "post-exact-equations-done-quick",
+        
+          title: "Exact Equations Done Quick",
+        
+        description: "speedrun WR",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/exacteqs/";
+          
+        },
+      },{id: "post-function-interpolation",
+        
+          title: "Function Interpolation",
+        
+        description: "Find a function that matches your requirements",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/functioninterp/";
+          
+        },
+      },{id: "post-polynomial-interpolation",
+        
+          title: "Polynomial Interpolation",
+        
+        description: "Making your own custom polynomial.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/polyinterp/";
+          
+        },
+      },{id: "post-intro-to-solving-systems-of-first-order-differential-equations",
+        
+          title: "Intro To Solving Systems of First Order Differential Equations",
+        
+        description: "An attempt at an intuitive derivation",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/firstordersystemsolve/";
+          
+        },
+      },{id: "post-variation-of-parameters-using-linear-algebra",
+        
+          title: "Variation of Parameters Using Linear Algebra",
+        
+        description: "linear is best frend :)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/voplinear/";
+          
+        },
+      },{id: "post-solving-second-order-systems-of-differential-equations",
+        
+          title: "Solving Second Order Systems of Differential Equations",
+        
+        description: "ye",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2ndordersystemsolve/";
+          
+        },
+      },{id: "post-tricks-for-remembering-laplace-transforms",
+        
+          title: "Tricks for Remembering Laplace Transforms",
+        
+        description: "for students and people who forgot",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/laplacetricks/";
+          
+        },
+      },{id: "post-skipping-integration-by-parts-using-euler-39-s-formula",
+        
+          title: "Skipping Integration by Parts Using Euler's Formula",
+        
+        description: "skip or simplify integrals involving trig functions multiplied by exponentials",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/eulersformulabyparts/";
+          
+        },
+      },{id: "post-introduction-to-euler-39-s-formula",
+        
+          title: "Introduction to Euler's Formula",
+        
+        description: "the best formula",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/eulersformula/";
+          
+        },
+      },{id: "post-constructing-integer-2x2-second-order-systems-of-differential-equations-with-integer-solutions",
+        
+          title: "Constructing Integer 2x2 Second Order Systems of Differential Equations with Integer Solutions",
+        
+        description: "It's a lot messier.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/secondordersystems/";
+          
+        },
+      },{id: "post-constructing-integer-2x2-first-order-systems-of-differential-equations-with-integer-solutions",
+        
+          title: "Constructing Integer 2x2 First Order Systems of Differential Equations with Integer Solutions",
+        
+        description: "Nice solutions? Nice.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/firstordersystems/";
+          
+        },
+      },{id: "post-matrix-exponential-formulas-for-2x2-matrices-using-laplace-transforms",
+        
+          title: "Matrix Exponential Formulas for 2x2 Matrices Using Laplace Transforms",
+        
+        description: "this has been rewritten",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/ezmatrixexp/";
+          
+        },
+      },{id: "post-eigendecomposition-of-real-matrices-with-complex-eigenvalues",
+        
+          title: "Eigendecomposition of Real Matrices with Complex Eigenvalues",
+        
+        description: "An attempt at an intuitive derivation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/complexeigenvalues/";
+          
+        },
+      },{id: "post-solving-multiple-initial-value-problems-with-normalized-solutions",
+        
+          title: "Solving Multiple Initial Value Problems with Normalized Solutions",
+        
+        description: "Solve one, solve them all.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/normalized/";
+          
+        },
+      },{id: "post-constructing-2x2-markov-matrices",
+        
+          title: "Constructing 2x2 Markov Matrices",
+        
+        description: "Build a Markov Chain with desired behavior.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/markovbuild/";
+          
+        },
+      },{id: "post-linear-differential-equation-interpolation",
+        
+          title: "Linear Differential Equation Interpolation",
+        
+        description: "Linear Differential Equations with desired solutions using determinants.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/diffeqinterp/";
+          
+        },
+      },{id: "post-skew-symmetric-matrices-are-cool",
+        
+          title: "Skew-Symmetric Matrices Are Cool",
+        
+        description: "top 10 things YOU didn't know about real skew-symmetric matrices!!! (GONE WRONG) (COPS CALLED)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/skewsymmetric/";
+          
+        },
+      },{id: "post-the-alpha-method-generalized-exponential-response-formula",
+        
+          title: "The Alpha Method (Generalized Exponential Response Formula)",
+        
+        description: "Easy particular solutions to nonhomoegenous constant coefficient linear differential equations with simple exponential/trigonometric forcing functions.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/alphamethod/";
+          
+        },
+      },{id: "post-implicit-solutions-to-2x2-systems-of-first-order-homogeneous-linear-differential-equations",
+        
+          title: "Implicit Solutions to 2x2 Systems of First-Order Homogeneous Linear Differential Equations",
+        
+        description: "Implicit and explicit solutions for all cases.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2x2implicit/";
+          
+        },
+      },{id: "post-exponentials-of-symmetric-matrices-using-the-spectral-theorem",
+        
+          title: "Exponentials of Symmetric Matrices Using the Spectral Theorem",
+        
+        description: "yeah",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/symmetric-exp/";
+          
+        },
+      },{id: "post-constructing-systems-of-nonlinear-first-order-differential-equations-to-model-population-dynamics",
+        
+          title: "Constructing Systems of Nonlinear First-Order Differential Equations to Model Population Dynamics",
+        
+        description: "Build a system with desired behavior.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/nonlinearbuild/";
+          
+        },
+      },{id: "post-a-different-perspective-of-diagonalization",
+        
+          title: "A Different Perspective of Diagonalization",
+        
+        description: "An (atttempt at an) intuitive approach to similar matrix decomposition.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/diagonalization/";
+          
+        },
+      },{id: "news-a-simple-inline-announcement",
+          title: 'A simple inline announcement.',
+          description: "",
+          section: "News",},{id: "news-a-long-announcement-with-details",
+          title: 'A long announcement with details',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/announcement_2/";
+            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
+          title: 'A simple inline announcement with Markdown emoji! <img class="emoji" title=":sparkles:" alt=":sparkles:" src="https://github.githubassets.com/images/icons/emoji/unicode/2728.png" height="20" width="20"> <img class="emoji" title=":smile:" alt=":smile:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f604.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-new-news-now-upside-down-face",
+          title: 'new news now <img class="emoji" title=":upside_down_face:" alt=":upside_down_face:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f643.png" height="20" width="20">',
+          description: "",
+          section: "News",},{id: "news-updating-posts-to-the-distill-theme",
+          title: 'updating posts to the distill theme',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/distill1/";
+            },},{id: "news-2x2-matrix-exponentials-post-rewritten",
+          title: '2x2 matrix exponentials post rewritten',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/updateezmatrix/";
+            },},{id: "news-back-with-a-few-new-posts",
+          title: 'back with a few new posts',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/backin2022/";
+            },},{id: "projects-av-lab",
+          title: 'AV lab',
+          description: "lightweight lab for approval voting experiments.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/avlab/";
+            },},{id: "projects-margin-matters",
+          title: 'margin matters',
+          description: "interactive presidential election results from 1864-2024 plus too many features to list here!",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/margin-matters/";
+            },},{id: "projects-open-primary-sim",
+          title: 'open primary sim',
+          description: "simulation of plurality vs approval open primaries with different sized general election pools based on US state data",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/open-primary-sim/";
+            },},{id: "projects-president-sorter",
+          title: 'president sorter',
+          description: "sort and create a tier list for U.S. presidents",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pres-sort/";
+            },},{id: "projects-runoff-av",
+          title: 'runoff AV',
+          description: "how does adding runoff affect strategy in approval voting?",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/runoff-av/";
+            },},{id: "projects-santa-hat-pfp",
+          title: 'santa hat pfp',
+          description: "put a santa hat on a picture",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/santahat/";
+            },},{id: "projects-satisficing-voter-sim",
+          title: 'satisficing voter sim',
+          description: "comparing voting methods when voters are misinformed and fatigued",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/satisficing-voter-sim/";
+            },},{id: "projects-star-pathology-generator",
+          title: 'STAR pathology generator',
+          description: "quickly generate edge cases and failure modes for STAR voting.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/star-pathology-gen/";
+            },},{id: "projects-taybif",
+          title: 'taybif',
+          description: "an extension of ABIF with approval voting analysis, including who can win under approval and a leader rule graph.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/taybif/";
+            },},{id: "projects-title",
+          title: 'Title',
+          description: "desc",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/template/";
+            },},{id: "projects-weakest-link",
+          title: 'weakest link',
+          description: "a graph model of strategy in the better choices top 3 system",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/weakest-link/";
+            },},{
+        id: 'social-discord',
+        title: 'Discord',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://discord.com/users/196803594576592896", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%74%61%79%6C%6F%72%65%69%67%65%6E%66%69%73%68%65%72@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/eigentaylor", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+        id: 'social-youtube',
+        title: 'YouTube',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://youtube.com/@eigentaylor", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => { setThemeSetting("light"); },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => { setThemeSetting("dark"); },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => { setThemeSetting("system"); },
+    },];
+  </script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
