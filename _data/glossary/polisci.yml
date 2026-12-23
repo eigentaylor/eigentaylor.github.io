@@ -49,6 +49,18 @@
   term: "Approval Voting"
   definition: "A voting method where each voter can approve of (vote for) as many candidates as they like, and the candidate approved by the most voters wins. Often paired with a delayed runoff in multi-stage elections (sometimes called Approval Top-2 when two candidates advance to the runoff)."
   link: "https://en.wikipedia.org/wiki/Approval_voting"
+- key: proportional_approval_voting
+  term: "Proportional Approval Voting (PAV)"
+  definition: "A multi-winner version of Approval voting that picks the group of winners with the highest total score. Each voter adds 1 point for the first winner they approved, 1/2 for the second, 1/3 for the third, and so on, so helping voters who have fewer winners counts for more. Other weights are possible, such as 1, 1/3, 1/5 (Sainte-Laguë)."
+  link: "https://en.wikipedia.org/wiki/Proportional_approval_voting"
+- key: sequential_proportional_approval_voting
+  term: "Sequential Proportional Approval Voting (SPAV)"
+  definition: "A simpler version of Proportional Approval Voting (PAV) that fills one seat at a time. The candidate with the most approvals wins the first seat, then each ballot counts for less the more winners it has approved: 1/2 after one winner, 1/3 after two, and so on."
+  link: "https://en.wikipedia.org/wiki/Sequential_proportional_approval_voting"
+- key: sainte_lague_method
+  term: "Sainte-Laguë Method"
+  definition: "A way to hand out seats proportionally, usually to parties, by dividing each party's votes by 1, 3, 5, and so on as it wins more seats. It's mathematically equivalent to Webster's method for apportioning seats to states. In proportional versions of Approval voting, it means a ballot counts for 1, then 1/3, then 1/5 as more of the candidates it approved win."
+  link: "https://en.wikipedia.org/wiki/Sainte-Lagu%C3%AB_method"
 - key: condorcet_winner
   term: "Condorcet Winner"
   definition: "A candidate who would defeat every other candidate in a head-to-head matchup, based on how voters rank them."
@@ -59,6 +71,18 @@
   term: "Condorcet Method"
   definition: "Any voting method that tries to satisfy the Condorcet criterion by inducing a societal ranking from head-to-head comparisons between candidates (Minimax, Ranked Pairs, and Schulze are common examples)."
   link: "https://en.wikipedia.org/wiki/Condorcet_method"
+- key: condorcet_efficiency
+  term: "Condorcet Efficiency"
+  definition: "How often a voting method elects the Condorcet winner, out of the elections that have one. It's usually estimated from simulated elections, so it depends on the assumptions behind them."
+  link: "https://en.wikipedia.org/wiki/Condorcet_efficiency"
+- key: borda_count
+  term: "Borda Count"
+  definition: "A ranked voting method that gives candidates points for their position on each ballot. With three candidates, a first choice is worth 2 points, a second choice 1, and a third choice 0. The candidate with the most points wins."
+  link: "https://en.wikipedia.org/wiki/Borda_count"
+- key: copeland_score
+  term: "Copeland Score"
+  definition: "The number of other candidates someone beats head-to-head, with a tie usually counting as half a win. Copeland's method is the Condorcet method that elects the candidate with the highest score."
+  link: "https://en.wikipedia.org/wiki/Copeland%27s_method"
 - key: rcv_irv
   term: "Ranked-Choice Voting (RCV)"
   definition: 'A ranked voting method that repeatedly eliminates the last-place candidate and transfers their votes until someone has a majority. "Instant-runoff voting" was the original, older name for this method; "ranked-choice voting" is a newer rebrand of the exact same method, now more common in U.S. reform circles.'
