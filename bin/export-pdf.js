@@ -1,0 +1,161 @@
+#!/usr/bin/env node
+// Saves a post as a self-contained PDF, e.g. for uploading a draft to NotebookLM.
+//
+//     npm run pdf -- tims-1985                                # slug, filename, or path
+//     npm run pdf -- tims-1985 --out C:/somewhere/draft.pdf   # default: _exports/<slug>.pdf
+//     npm run pdf -- tims-1985 --url http://127.0.0.1:8080    # default: tries ports 4000 and 8080
+//     npm run pdf -- tims-1985 --endnotes                     # footnotes in a list at the end
+//
+// By default each footnote is printed in small text right under the paragraph, list item, or
+// table that cites it, so a reader (or NotebookLM) sees it next to its context.
+//
+// It prints the page from the running dev server rather than converting the .md, because
+// citations, footnotes, the glossary, and notebook embeds only exist once Jekyll and the
+// page's own JavaScript have rendered them. A slug is looked up as a scratch draft first,
+// then a preview, then a published post.
+
+const fs = require("fs");
+const path = require("path");
+const { parseArgs } = require("util");
+const { chromium } = require("@playwright/test");
+
+const repoRoot = path.resolve(__dirname, "..");
+const SECTIONS = ["scratch", "preview", "blog"];
+const DEFAULT_SERVERS = ["http://127.0.0.1:4000", "http://127.0.0.1:8080"];
+const WAIT = { timeout: 15000 };
+
+const PRINT_CSS = `
+  header, footer, #live-update-banner { display: none !important; }
+  body { padding: 0 !important; }
+  /* Move a table or figure to the next page instead of splitting it. One that is
+     taller than a whole page still has to split. */
+  table, figure, img, svg, iframe, .pswp-gallery { break-inside: avoid !important; }
+  tr { break-inside: avoid !important; }
+  thead { display: table-header-group; }
+  h1, h2, h3, h4, h5, h6 { break-after: avoid !important; }
+  .table-responsive { overflow: visible !important; }
+`;
+
+const INLINE_NOTES_CSS = `
+  .inline-notes {
+    margin: -0.4em 0 1.1em 1.2em;
+    padding: 0.15em 0 0.15em 0.8em;
+    border-left: 2px solid #c9c9c9;
+    font-size: 0.8em;
+    line-height: 1.45;
+    color: #444;
+    break-inside: avoid;
+  }
+  .inline-notes p { margin: 0.25em 0 !important; }
+  .inline-notes .number { font-weight: 600; margin-right: 0.35em; }
+  li > .inline-notes { margin: 0.3em 0 0.5em 0; }
+  d-footnote-list { display: none !important; }
+`;
+
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
+
+async function findPage(servers, slug) {
+  let reachable = false;
+  for (const server of servers) {
+    for (const section of SECTIONS) {
+      const url = `${server.replace(/\/$/, "")}/${section}/${slug}/`;
+      let response;
+      try {
+        response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+      } catch {
+        break; // nothing listening here, so try the next server
+      }
+      reachable = true;
+      if (response.ok) return url;
+    }
+  }
+  if (!reachable) fail(`No dev server found at ${servers.join(" or ")}. Start it with \`npm start\` first.`);
+  fail(`The dev server has no page for "${slug}" under ${SECTIONS.map((s) => `/${s}/`).join(", ")}.`);
+}
+
+async function waitOrWarn(what, wait) {
+  try {
+    await wait();
+  } catch {
+    console.warn(`Warning: gave up waiting for ${what}, so check that part of the PDF.`);
+  }
+}
+
+// Copies each footnote's text under the paragraph, list item, or table that cites it.
+function inlineFootnotes() {
+  const notesByAnchor = new Map();
+  document.querySelectorAll("d-article d-footnote").forEach((footnote, index) => {
+    const anchor = footnote.closest("table") || footnote.closest("li, p, blockquote, h1, h2, h3, h4, h5, h6") || footnote;
+    if (!notesByAnchor.has(anchor)) notesByAnchor.set(anchor, []);
+    notesByAnchor.get(anchor).push(`<p><span class="number">${index + 1}.</span>${footnote.innerHTML}</p>`);
+  });
+  for (const [anchor, notes] of notesByAnchor) {
+    const box = document.createElement("div");
+    box.className = "inline-notes";
+    box.innerHTML = notes.join("");
+    if (anchor.tagName === "LI") anchor.append(box);
+    // Notebook tables sit in a scroll wrapper. Match it by tag, because <d-article> has the class too.
+    else if (anchor.tagName === "TABLE" && anchor.parentElement.matches("div.table-responsive")) anchor.parentElement.after(box);
+    else anchor.after(box);
+  }
+}
+
+async function preparePage(page, { endnotes }) {
+  await page.addStyleTag({ content: endnotes ? PRINT_CSS : PRINT_CSS + INLINE_NOTES_CSS });
+  await page.evaluate(() => {
+    document.querySelectorAll("details").forEach((details) => (details.open = true));
+    document.querySelectorAll("img, iframe").forEach((element) => (element.loading = "eager"));
+  });
+  // Distill fills in the reference list from the .bib file after the page loads.
+  await waitOrWarn("the reference list", () =>
+    page.waitForFunction(() => !document.querySelector("d-article d-cite") || document.querySelector("d-citation-list li"), null, WAIT)
+  );
+  await waitOrWarn("every image", () => page.waitForFunction(() => [...document.images].every((image) => image.complete), null, WAIT));
+  await waitOrWarn("every embedded frame", () => Promise.all(page.frames().map((frame) => frame.waitForLoadState("load", WAIT))));
+  await page.evaluate(async () => {
+    if (window.MathJax?.startup?.promise) {
+      await window.MathJax.startup.promise;
+      await window.MathJax.typesetPromise?.();
+    }
+    await document.fonts.ready;
+  });
+  if (!endnotes) await page.evaluate(inlineFootnotes);
+  return page.evaluate(() => [...document.images].filter((image) => image.src && !image.naturalWidth).map((image) => image.src));
+}
+
+async function main() {
+  const { values, positionals } = parseArgs({
+    allowPositionals: true,
+    options: { out: { type: "string" }, url: { type: "string" }, endnotes: { type: "boolean" } },
+  });
+  if (positionals.length !== 1) fail("Usage: npm run pdf -- <slug, filename, or path> [--out FILE] [--url SERVER] [--endnotes]");
+
+  const slug = path.basename(positionals[0], ".md").replace(/^\d{4}-\d{2}-\d{2}-/, "");
+  const out = values.out ? path.resolve(values.out) : path.join(repoRoot, "_exports", `${slug}.pdf`);
+  const url = await findPage(values.url ? [values.url] : DEFAULT_SERVERS, slug);
+  console.log(`Printing ${url}`);
+
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ colorScheme: "light" });
+    await page.goto(url, { waitUntil: "load" });
+    const broken = await preparePage(page, { endnotes: values.endnotes });
+    broken.forEach((src) => console.warn(`Warning: image did not load: ${src}`));
+    const margin = "0.6in";
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    await page.pdf({
+      path: out,
+      format: "Letter",
+      printBackground: true,
+      margin: { top: margin, bottom: margin, left: margin, right: margin },
+    });
+  } finally {
+    await browser.close();
+  }
+  console.log(`Saved ${out}`);
+}
+
+main().catch((error) => fail(error.message));

@@ -17,6 +17,10 @@ Drafts render locally at `/scratch/<title>/` with the same draft banner and live
 
 If a file was edited on both machines between syncs, the pCloud version is saved next to yours as `<name>.conflict-<time>-pcloud.md` and both are kept. Deleted files go to `P:\blog\.trash\` or `.scratch-sync/trash\`, never straight to oblivion. The script's docstring has the details.
 
+## Exporting a post to PDF
+
+With the dev server running, `npm run pdf -- <slug>` (e.g. `npm run pdf -- tims-1985`) saves a self-contained PDF to `_exports/<slug>.pdf`, which is gitignored. It includes the notebook tables and charts, footnotes, references, and glossary, so it can go straight into something like NotebookLM. Each footnote is printed right under the paragraph that cites it; add `--endnotes` to list them at the end instead. It works for scratch drafts, previews, and published posts, and uses the scratch draft if there is more than one.
+
 ## Workflow
 
 1. Write the post in `_scratch/` with the same front matter as a regular post (e.g. `layout: distill`).

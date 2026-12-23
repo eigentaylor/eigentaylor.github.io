@@ -19,6 +19,8 @@ vendor
 # Local-only drafts, synced to pCloud by bin/sync_scratch.py instead of git (see _previews/README.md)
 /_scratch/
 /.scratch-sync/
+# PDFs written by bin/export-pdf.js
+/_exports/
 /.github/prompts
 /%localappdata%
 *.pyc

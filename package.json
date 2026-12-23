@@ -5,6 +5,7 @@
     "pull": "python bin/sync_scratch.py pull",
     "sync": "python bin/sync_scratch.py sync",
     "promote": "python bin/promote.py",
+    "pdf": "node bin/export-pdf.js",
     "lint:prettier": "prettier . --check",
     "lint:style-contract": "node test/style_contract.js",
     "test:visual": "playwright test --config test/visual/playwright.config.js",

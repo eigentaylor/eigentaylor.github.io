@@ -217,6 +217,7 @@ include: ["_pages"]
 exclude:
   - .venv/
   - .scratch-sync/ # also keeps the dev server's watcher from rebuilding when sync state is written
+  - _exports/ # PDFs from bin/export-pdf.js; excluded so writing one does not trigger a rebuild
   - "%localappdata%/"
   - al-folio-upgrade-report.md
   - bibliography/
