@@ -102,6 +102,9 @@
 - key: leader_rule
   term: "The Leader Rule"
   definition: 'Jean-Francois Laslier''s Approval voting strategy: identify the top two frontrunners (the "leader" and the "challenger"), approve everyone you prefer to the leader, and approve the leader only if you prefer them to the challenger.'
+- key: poll_assumption
+  term: "Poll Assumption"
+  definition: "Steven Brams's model of how voters respond to a poll under Approval voting: anyone who prefers one of the poll's top two candidates, but doesn't already approve exactly one of them, changes their ballot to approve the one they prefer and everyone they like more."
 - key: electoral_college
   term: "Electoral College"
   definition: "The U.S. system that elects the president indirectly: each state's voters choose electors, who then cast the votes that actually decide the winner, rather than a direct nationwide popular vote."
