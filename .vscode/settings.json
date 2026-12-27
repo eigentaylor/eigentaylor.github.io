@@ -3,5 +3,13 @@
 	// _previews posts are copies written by bin/promote.py; edit the draft in _scratch/ instead
 	"files.readonlyInclude": {
 		"_previews/20*.md": true
-	}
+	},
+	// Put the venv on every new terminal's environment up front, instead of relying on the
+	// Python Environments extension typing Activate.ps1 in after the shell starts (which races
+	// shell integration and sometimes times out).
+	"terminal.integrated.env.windows": {
+		"VIRTUAL_ENV": "${workspaceFolder}\\.venv",
+		"PATH": "${workspaceFolder}\\.venv\\Scripts;${env:PATH}"
+	},
+	"python-envs.terminal.autoActivationType": "off"
 }
