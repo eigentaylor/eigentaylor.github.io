@@ -85,7 +85,7 @@
   link: "https://en.wikipedia.org/wiki/Copeland%27s_method"
 - key: rcv_irv
   term: "Ranked-Choice Voting (RCV)"
-  definition: 'A ranked voting method that repeatedly eliminates the last-place candidate and transfers their votes until someone has a majority. "Instant-runoff voting" was the original, older name for this method; "ranked-choice voting" is a newer rebrand of the exact same method, now more common in U.S. reform circles.'
+  definition: 'A ranked voting method that repeatedly eliminates the last-place candidate and transfers their votes until someone has a majority of the votes remaining. "Instant-runoff voting" was the original, older name for this method; "ranked-choice voting" is a newer rebrand of the exact same method, now more common in U.S. reform circles.'
   link: "https://en.wikipedia.org/wiki/Instant-runoff_voting"
 - key: star_voting
   term: "STAR Voting"
