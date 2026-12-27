@@ -6,6 +6,10 @@
 //     npm run pdf -- tims-1985 --url http://127.0.0.1:8080    # default: tries ports 4000 and 8080
 //     npm run pdf -- tims-1985 --endnotes                     # footnotes in a list at the end
 //
+// To save somewhere else by default, set the PDF_EXPORT_DIR environment variable to a folder.
+// If that folder can't be reached (say, a cloud drive that isn't running), the PDF goes to
+// _exports/ with a warning. --out always wins.
+//
 // By default each footnote is printed in small text right under the paragraph, list item, or
 // table that cites it, so a reader (or NotebookLM) sees it next to its context.
 //
@@ -55,6 +59,21 @@ const INLINE_NOTES_CSS = `
 function fail(message) {
   console.error(message);
   process.exit(1);
+}
+
+// Creates and returns the folder for PDFs saved without --out.
+function defaultOutDir() {
+  const fallback = path.join(repoRoot, "_exports");
+  const preferred = process.env.PDF_EXPORT_DIR;
+  if (preferred) {
+    try {
+      fs.mkdirSync(preferred, { recursive: true });
+      return path.resolve(preferred);
+    } catch (error) {
+      console.warn(`Warning: can't use PDF_EXPORT_DIR (${error.message}), so saving to ${fallback} instead.`);
+    }
+  }
+  return fallback;
 }
 
 async function findPage(servers, slug) {
@@ -134,8 +153,8 @@ async function main() {
   if (positionals.length !== 1) fail("Usage: npm run pdf -- <slug, filename, or path> [--out FILE] [--url SERVER] [--endnotes]");
 
   const slug = path.basename(positionals[0], ".md").replace(/^\d{4}-\d{2}-\d{2}-/, "");
-  const out = values.out ? path.resolve(values.out) : path.join(repoRoot, "_exports", `${slug}.pdf`);
   const url = await findPage(values.url ? [values.url] : DEFAULT_SERVERS, slug);
+  const out = values.out ? path.resolve(values.out) : path.join(defaultOutDir(), `${slug}.pdf`);
   console.log(`Printing ${url}`);
 
   const browser = await chromium.launch();
