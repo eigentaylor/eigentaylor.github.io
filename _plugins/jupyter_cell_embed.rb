@@ -53,8 +53,10 @@ require 'digest'
 #      incremental rebuild, Jekyll's cleaner deletes destination files that aren't part of that
 #      cycle's in-memory file list -- which silently wipes out a post's previously-generated
 #      charts the moment some unrelated file changes elsewhere in the repo. Registering the
-#      notebook's image directory in `site.keep_files` (Jekyll's own escape hatch for
-#      generated-but-not-source-tracked output) opts it out of that sweep entirely.
+#      image directory in `site.keep_files` (Jekyll's own escape hatch for
+#      generated-but-not-source-tracked output) opts it out of that sweep entirely. This has
+#      to happen when the site is created, not when the tag renders: after a server restart,
+#      an unchanged post isn't re-rendered, and the first build would delete its charts.
 module Jekyll
   # Writes decoded PNG bytes straight into the destination directory at build time. These
   # images exist only as base64 blobs inside the notebook's own stored outputs -- nothing is
@@ -82,6 +84,7 @@ module Jekyll
   module Tags
     class JupyterCellEmbedTag < Liquid::Tag
       NOTEBOOK_CACHE = {}
+      IMAGE_ROOT = 'assets/img/notebook-cells'.freeze
 
       def initialize(tag_name, markup, parse_context)
         super
@@ -221,13 +224,8 @@ module Jekyll
       def render_gallery(site, notebook_rel_path, cell_tag, gallery_index, images)
         notebook_basename = File.basename(notebook_rel_path, '.ipynb')
         baseurl = site.config['baseurl'].to_s
-        dir = "assets/img/notebook-cells/#{notebook_basename}"
+        dir = "#{IMAGE_ROOT}/#{notebook_basename}"
         gallery_id = "nb-cell-#{cell_tag}-#{gallery_index}"
-
-        # Without this, any *other* file's incremental rebuild would sweep these PNGs away
-        # the moment this particular post isn't the one being re-rendered that cycle -- see
-        # the file-level comment above.
-        site.keep_files << dir unless site.keep_files.include?(dir)
 
         anchors = images.each_with_index.map do |image, i|
           width, height = png_dimensions(image[:bytes])
@@ -263,3 +261,8 @@ module Jekyll
 end
 
 Liquid::Template.register_tag('jupyter_cell_embed', Jekyll::Tags::JupyterCellEmbedTag)
+
+# See fix 2 in the comment at the top of this file.
+Jekyll::Hooks.register(:site, :after_init) do |site|
+  site.keep_files |= [Jekyll::Tags::JupyterCellEmbedTag::IMAGE_ROOT]
+end

@@ -32,3 +32,14 @@ end
 Jekyll::Hooks.register(:documents, :post_write) do |document|
   Jekyll::LiveUpdate.write_sidecar(document)
 end
+
+# The sidecar is only written when its page is, so on an incremental build that skips the
+# page, Jekyll would delete it as a leftover. Keep it unless its page is being deleted too.
+Jekyll::Hooks.register(:clean, :on_obsolete) do |obsolete|
+  obsolete.reject! do |path|
+    next false unless File.basename(path) == Jekyll::LiveUpdate::SIDECAR_FILENAME
+
+    page = File.join(File.dirname(path), 'index.html')
+    File.file?(page) && !obsolete.include?(page)
+  end
+end
