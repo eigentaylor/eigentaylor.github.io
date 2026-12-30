@@ -17,6 +17,9 @@
 // citations, footnotes, the glossary, and notebook embeds only exist once Jekyll and the
 // page's own JavaScript have rendered them. A slug is looked up as a scratch draft first,
 // then a preview, then a published post.
+//
+// Links to other pages of the site are changed from the dev server's address to the published
+// one (`url` in _config.yml), so a link to a post that isn't out yet works once it is.
 
 const fs = require("fs");
 const path = require("path");
@@ -59,6 +62,41 @@ const INLINE_NOTES_CSS = `
 function fail(message) {
   console.error(message);
   process.exit(1);
+}
+
+// The published site's address. Read from _config.yml because the dev server swaps in its own.
+function siteUrl() {
+  const config = fs.readFileSync(path.join(repoRoot, "_config.yml"), "utf8");
+  const read = (key) => config.match(new RegExp(`^${key}:[ \\t]*["']?([^\\s"'#]*)`, "m"))?.[1] ?? "";
+  const url = read("url");
+  if (!url) fail("No `url` in _config.yml, so links to other posts can't point at the published site.");
+  return (url + read("baseurl")).replace(/\/+$/, "");
+}
+
+// Runs in the page. Points links at the published site instead of the dev server. Links within
+// the page (footnotes, citations, headings) stay as they are, and become jumps within the PDF.
+function publishLinks(site) {
+  const isDevServer = (url) =>
+    url.origin === location.origin || (["localhost", "127.0.0.1", "0.0.0.0"].includes(url.hostname) && url.port === location.port);
+  for (const link of document.querySelectorAll("a[href]")) {
+    let url;
+    try {
+      url = new URL(link.getAttribute("href"), document.baseURI);
+    } catch {
+      continue;
+    }
+    if (!isDevServer(url)) continue;
+    if (url.pathname === location.pathname && url.hash) {
+      link.setAttribute("href", url.hash);
+    } else if (link.querySelector("img") && /\.(png|jpe?g|gif|svg|webp|avif)$/i.test(url.pathname)) {
+      // Click-to-zoom link around an image that is already in the PDF. A draft's image
+      // may not exist on the published site.
+      link.removeAttribute("href");
+    } else {
+      // Scratch drafts are never published at /scratch/, only at /blog/ once they're posts.
+      link.setAttribute("href", site + url.pathname.replace(/^\/scratch\//, "/blog/") + url.search + url.hash);
+    }
+  }
 }
 
 // Creates and returns the folder for PDFs saved without --out.
@@ -142,6 +180,7 @@ async function preparePage(page, { endnotes }) {
     await document.fonts.ready;
   });
   if (!endnotes) await page.evaluate(inlineFootnotes);
+  await page.evaluate(publishLinks, siteUrl());
   return page.evaluate(() => [...document.images].filter((image) => image.src && !image.naturalWidth).map((image) => image.src));
 }
 
