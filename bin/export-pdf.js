@@ -3,7 +3,7 @@
 //
 //     npm run pdf -- tims-1985                                # slug, filename, or path
 //     npm run pdf -- tims-1985 --out C:/somewhere/draft.pdf   # default: _exports/<slug>.pdf
-//     npm run pdf -- tims-1985 --url http://127.0.0.1:8080    # default: tries ports 4000 and 8080
+//     npm run pdf -- tims-1985 --url http://127.0.0.1:8080    # default: tries ports 4000 and 8080, then `start:lan`
 //     npm run pdf -- tims-1985 --endnotes                     # footnotes in a list at the end
 //
 // To save somewhere else by default, set the PDF_EXPORT_DIR environment variable to a folder.
@@ -25,10 +25,13 @@ const fs = require("fs");
 const path = require("path");
 const { parseArgs } = require("util");
 const { chromium } = require("@playwright/test");
+const { findLanIp } = require("./lan-ip");
 
 const repoRoot = path.resolve(__dirname, "..");
 const SECTIONS = ["scratch", "preview", "blog"];
-const DEFAULT_SERVERS = ["http://127.0.0.1:4000", "http://127.0.0.1:8080"];
+const lanIp = findLanIp();
+// The last one is `npm run start:lan`, which does not listen on 127.0.0.1.
+const DEFAULT_SERVERS = ["http://127.0.0.1:4000", "http://127.0.0.1:8080", ...(lanIp ? [`http://${lanIp}:4000`] : [])];
 const WAIT = { timeout: 15000 };
 
 const PRINT_CSS = `

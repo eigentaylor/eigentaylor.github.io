@@ -1,6 +1,7 @@
 {
   "scripts": {
     "start": "bundle exec jekyll serve --config _config.yml,_config_dev.yml --incremental",
+    "start:lan": "node bin/serve-lan.js",
     "notebook": "node bin/run-notebook.js",
     "pull": "python bin/sync_scratch.py pull",
     "sync": "python bin/sync_scratch.py sync",
