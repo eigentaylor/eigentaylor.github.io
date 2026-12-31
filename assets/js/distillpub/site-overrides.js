@@ -37,19 +37,16 @@ $(window).on("load", function () {
     });
   }
 
-  // d-hover-box places its popup at node.offsetTop, which is measured from the node's offsetParent. Inside a
-  // table that is the <td>, not the box's containing block, so footnotes and citations in tables popped up near
-  // the top of the article. Measure against the box's own containing block instead.
+  // d-hover-box places its popup at node.offsetTop, which is measured from the node's offsetParent. That is often
+  // not the box's own containing block: inside a table it is the <td>, and for a citation inside a footnote it skips
+  // the footnote's popup (hidden in shadow DOM), so those popups landed far from their trigger. Instead, put the box
+  // at the top of its containing block, whatever that is, and measure the distance down to the node.
   const HoverBox = window.customElements.get("d-hover-box");
   if (HoverBox) {
     HoverBox.prototype.showAtNode = function (node) {
-      this.style.display = "block"; // offsetParent is null while hidden
-      const container = this.offsetParent;
-      const nodeBottom = node.getBoundingClientRect().bottom;
-      const top = container
-        ? nodeBottom - container.getBoundingClientRect().top - container.clientTop + container.scrollTop
-        : nodeBottom + window.scrollY;
-      this.show([0, top]);
+      this.style.top = "0px";
+      this.style.display = "block"; // no position to measure while hidden
+      this.show([0, node.getBoundingClientRect().bottom - this.getBoundingClientRect().top]);
     };
   }
 
